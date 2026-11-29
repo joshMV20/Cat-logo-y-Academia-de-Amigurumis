@@ -1,9 +1,74 @@
 ﻿@{
-    ViewBag.Title = "About";
+    ViewBag.Title = "Sobre Nosotros";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <p>Use this area to provide additional information.</p>
-</main>
+<div class="container my-5">
+    <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+        <span class="kroche-eyebrow">Nuestra Esencia Artesanal</span>
+        <h1 class="kroche-title mb-3">Sobre Kroche by Jenny</h1>
+        <p class="kroche-subtitle">
+            Un espacio nacido del amor por el tejido a mano, donde cada puntada cuenta una historia y cada taller comparte un oficio lleno de calidez.
+        </p>
+    </div>
+
+    <!-- Historia Principal -->
+    <div class="kroche-card p-4 p-md-5 mb-5">
+        <div class="row align-items-center g-4">
+            <div class="col-md-4 text-center">
+                <img src="@Url.Content("~/Imagenes/OsoKroche.png")" alt="Kroche by Jenny"
+                     class="img-fluid rounded-4 p-3" style="background-color: #FAF4EE; max-height: 260px;" />
+            </div>
+            <div class="col-md-8">
+                <h2 class="h3 mb-3">La historia detrás de cada amigurumi</h2>
+                <p>
+                    <strong>Kroche by Jenny</strong> es un emprendimiento artesanal costarricense fundado y dirigido por la <strong>Sra. Jenny Mata Pérez</strong>. Lo que comenzó como una pasión por crear muñecos tejidos llenos de ternura se transformó en una comunidad creativa que une la exhibición de piezas únicas con la formación de nuevos tejedores.
+                </p>
+                <p class="mb-0">
+                    A través de esta plataforma centralizamos nuestro catálogo actualizado en tiempo real y brindamos a nuestros estudiantes una experiencia ordenada, accesible y amigable para gestionar sus inscripciones, asistencia, calificaciones y patrones en PDF.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Pilares -->
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="kroche-card p-4 h-100 text-center">
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+                     style="width: 64px; height: 64px; background-color: #FCE7EE; color: #D86D8C; font-size: 1.75rem;">
+                    <i class="bi bi-heart-fill"></i>
+                </div>
+                <h3 class="h4">Hecho 100% a Mano</h3>
+                <p class="descripcion mb-0">
+                    Cada figura se teje punto por punto utilizando hilos de alta calidad, cuidando acabados seguros y expresiones únicas en cada diseño.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kroche-card p-4 h-100 text-center">
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+                     style="width: 64px; height: 64px; background-color: #E7F0DC; color: #6E874B; font-size: 1.75rem;">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <h3 class="h4">Talleres Inclusivos</h3>
+                <p class="descripcion mb-0">
+                    Cursos diseñados para niños, jóvenes y adultos mayores con acompañamiento cercano, cupos controlados y avance paso a paso.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="kroche-card p-4 h-100 text-center">
+                <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+                     style="width: 64px; height: 64px; background-color: #FBF0D9; color: #B88022; font-size: 1.75rem;">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                </div>
+                <h3 class="h4">Patrones y Seguimiento</h3>
+                <p class="descripcion mb-0">
+                    Acceso organizado a guías prácticas, control de lecciones y retroalimentación constante durante todo el proceso de aprendizaje.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

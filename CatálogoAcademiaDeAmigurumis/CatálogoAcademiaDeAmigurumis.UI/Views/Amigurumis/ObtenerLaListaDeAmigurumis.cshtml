@@ -4,134 +4,162 @@
     ViewBag.Title = "Catálogo de Amigurumis";
 }
 
-<div class="container mt-5">
+<div class="container my-5">
 
-    <div class="d-flex justify-content-between align-items-center mb-5">
-
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
         <div>
-
-            <h1 class="kroche-title">
-                🧸 Catálogo de Amigurumis
-            </h1>
-
-            <p class="kroche-subtitle">
-                Creaciones artesanales hechas con amor y creatividad.
+            <span class="kroche-eyebrow">Colección Artesanal</span>
+            <h1 class="kroche-title mb-1">Catálogo de Amigurumis</h1>
+            <p class="kroche-subtitle mb-0">
+                Creaciones artesanales hechas con amor, dedicación y detalle.
             </p>
-
         </div>
 
         <div>
-
             @Html.ActionLink(
                 "➕ Nuevo Amigurumi",
                 "AgregarAmigurumi",
                 null,
-                new { @class = "btn btn-kroche btn-lg" })
-
+                new { @class = "btn btn-kroche btn-lg shadow-sm" })
         </div>
-
     </div>
 
-    <div class="row">
+    <div class="kroche-card p-3 p-md-4 mb-5" style="background-color: #FFFDFB;">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0" style="border-radius: 14px 0 0 14px; border: 2px solid #F5C2D1;">
+                        <i class="bi bi-search" style="color: #D86D8C;"></i>
+                    </span>
+                    <input type="text" id="buscadorCatalogo" class="form-control kroche-input border-start-0"
+                           style="border-radius: 0 14px 14px 0;"
+                           placeholder="Buscar por nombre o técnica (ej. Conejo, Crochet)..." />
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select id="filtroEstado" class="form-select kroche-input">
+                    <option value="TODOS">Todos los estados</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Agotado">Agotado</option>
+                    <option value="Desactivado">Desactivado</option>
+                </select>
+            </div>
+            <div class="col-md-2 text-md-end">
+                <span class="badge rounded-pill px-3 py-2 w-100" style="background-color: #FCE7EE; color: #4E2615; font-size: 0.9rem;">
+                    <span id="contadorResultados">@Model.Count()</span> piezas
+                </span>
+            </div>
+        </div>
+    </div>
 
+    <div class="row" id="contenedorAmigurumis">
         @foreach (var item in Model)
         {
-            <div class="col-lg-4 col-md-6 mb-4">
+            var rutaImg = (!string.IsNullOrEmpty(item.ImagenPrincipal) && !item.ImagenPrincipal.Contains("placeholder.com"))
+                ? Url.Content(item.ImagenPrincipal)
+                : Url.Content("~/Imagenes/OsoKroche.png");
 
-                <div class="card kroche-card h-100">
+        <div class="col-lg-4 col-md-6 mb-4 tarjeta-amigurumi"
+             data-nombre="@((item.Nombre + " " + item.Tecnica).ToLower())"
+             data-estado="@item.Estado">
 
-                    @*<img src="@item.ImagenPrincipal"
-        class="card-img-top kroche-img"*@
+            <div class="card kroche-card h-100">
+                <div class="kroche-img-wrapper">
+                    <img src="@rutaImg"
+                         onerror="this.src='@Url.Content("~/Imagenes/OsoKroche.png")'"
+                         class="kroche-img"
+                         alt="@item.Nombre" />
+                </div>
 
-                    <img src="~/Imagenes/OsoKroche.png"
-                         class="card-img-top kroche-img" 
+                <div class="card-body px-4 pt-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <h4 class="card-title kroche-name mb-0">@item.Nombre</h4>
 
-                    alt="@item.Nombre" />
-
-                    <div class="card-body">
-
-                        <h4 class="card-title kroche-name">
-                            @item.Nombre
-                        </h4>
-
-                        <p class="card-text descripcion">
-                            @item.Descripcion
-                        </p>
-
-                        <hr />
-
-                        <p>
-                            <strong> Tamaño:</strong>
-                            @item.Tamano
-                        </p>
-
-                        <p>
-                            <strong> Técnica:</strong>
-                            @item.Tecnica
-                        </p>
-
-                        <p class="kroche-price">
-                            ₡@String.Format("{0:N0}", item.Precio)
-                        </p>
-
-                        <p>
-
-                            <strong>Estado:</strong>
-
-                            @if (item.Estado == "Disponible")
+                        @if (item.Estado == "Disponible")
                             {
-                                <span class="estado-disponible">
-                                    Disponible
-                                </span>
+                        <span class="estado-disponible">Disponible</span>
                             }
                             else if (item.Estado == "Agotado")
                             {
-                                <span class="estado-agotado">
-                                    Agotado
-                                </span>
+                        <span class="estado-agotado">Agotado</span>
                             }
                             else
                             {
-                                <span class="estado-desactivado">
-                                    Desactivado
-                                </span>
+                        <span class="estado-desactivado">Desactivado</span>
                             }
-
-                        </p>
-
                     </div>
 
-                    <div class="card-footer bg-white border-0">
+                    <p class="card-text descripcion mb-3">@item.Descripcion</p>
 
-                        <div class="d-grid gap-2">
+                    <hr style="border-color: rgba(78,38,21,0.1);" />
 
-                            @Html.ActionLink(
-                                " Ver Producto",
-                                "Details",
-                                new { id = item.IdAmigurumi },
-                                new { @class = "btn btn-ver" })
-
-                            @Html.ActionLink(
-                                " Editar",
-                                "EditarAmigurumi",
-                                new { id = item.IdAmigurumi },
-                                new { @class = "btn btn-editar" })
-
-                            @Html.ActionLink(
-                                " Eliminar",
-                                "Delete",
-                                new { id = item.IdAmigurumi },
-                                new { @class = "btn btn-eliminar" })
-
-                        </div>
-
+                    <div class="d-flex justify-content-between small mb-2">
+                        <span><strong style="color: #4E2615;"><i class="bi bi-rulers me-1"></i>Tamaño:</strong> @item.Tamano</span>
+                        <span><strong style="color: #4E2615;"><i class="bi bi-scissors me-1"></i>Técnica:</strong> @item.Tecnica</span>
                     </div>
 
+                    <p class="kroche-price mb-0 mt-2">
+                        ₡@String.Format("{0:N0}", item.Precio)
+                    </p>
                 </div>
 
+                <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-2">
+                    <div class="d-grid gap-2">
+                        @Html.ActionLink(
+                            "Ver Producto",
+                            "DetalleAmigurumi",
+                            new { id = item.IdAmigurumi },
+                            new { @class = "btn btn-ver" })
+
+                        <div class="row g-2">
+                            <div class="col-6 d-grid">
+                                @Html.ActionLink(
+                                    "Editar",
+                                    "EditarAmigurumi",
+                                    new { id = item.IdAmigurumi },
+                                    new { @class = "btn btn-editar" })
+                            </div>
+                            <div class="col-6 d-grid">
+                                @Html.ActionLink(
+                                    "Eliminar",
+                                    "EliminarAmigurumi",
+                                    new { id = item.IdAmigurumi },
+                                    new { @class = "btn btn-eliminar" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function filtrarCatalogo() {
+            var texto = document.getElementById("buscadorCatalogo").value.toLowerCase().trim();
+            var estado = document.getElementById("filtroEstado").value;
+            var tarjetas = document.querySelectorAll(".tarjeta-amigurumi");
+            var visibles = 0;
+
+            tarjetas.forEach(function (card) {
+                var coincideTexto = card.getAttribute("data-nombre").includes(texto);
+                var coincideEstado = (estado === "TODOS" || card.getAttribute("data-estado") === estado);
+
+                if (coincideTexto && coincideEstado) {
+                    card.style.display = "";
+                    visibles++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            document.getElementById("contadorResultados").textContent = visibles;
         }
 
-    </div>
-
-</div>
+        document.getElementById("buscadorCatalogo").addEventListener("input", filtrarCatalogo);
+        document.getElementById("filtroEstado").addEventListener("change", filtrarCatalogo);
+    </script>
+}

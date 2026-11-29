@@ -1,33 +1,117 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Inicio";
 }
 
-<main>
-    <section class="row" aria-labelledby="aspnetTitle">
-        <h1 id="title">ASP.NET</h1>
-        <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
-        <p><a href="https://asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-    </section>
+<section class="kroche-hero-wrapper">
+    <div class="container-fluid px-0">
+        <div class="row g-0">
+            <div class="col-lg-6 kroche-hero-left">
+                <div class="mx-auto" style="max-width: 540px;">
+                    <span class="kroche-eyebrow">✨ Arte Artesanal &amp; Academia de Tejido</span>
+                    <h1 class="kroche-hero-title">
+                        Creaciones tejidas con <span>amor, paciencia</span> y detalle.
+                    </h1>
+                    <p class="lead mb-4" style="color: #5E4E47;">
+                        Explora nuestro catálogo oficial de amigurumis hechos a mano o inscríbete en los talleres formativos de <strong>Kroche by Jenny</strong> para aprender crochet desde cero hasta nivel avanzado.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="@Url.Action("ObtenerLaListaDeAmigurumis", "Amigurumis")" class="btn btn-kroche btn-lg px-4">
+                            <i class="bi bi-grid-fill me-2"></i>Explorar Catálogo
+                        </a>
+                        <a href="@Url.Action("About", "Home")" class="btn btn-kroche-outline btn-lg px-4">
+                            Conocer Talleres
+                        </a>
+                    </div>
+                </div>
+            </div>
 
-    <div class="row">
-        <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-            <h2 id="gettingStartedTitle">Getting started</h2>
-            <p>
-                ASP.NET MVC gives you a powerful, patterns-based way to build dynamic websites that
-                enables a clean separation of concerns and gives you full control over markup
-                for enjoyable, agile development.
-            </p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301865">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="librariesTitle">
-            <h2 id="librariesTitle">Get more libraries</h2>
-            <p>NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301866">Learn more &raquo;</a></p>
-        </section>
-        <section class="col-md-4" aria-labelledby="hostingTitle">
-            <h2 id="hostingTitle">Web Hosting</h2>
-            <p>You can easily find a web hosting company that offers the right mix of features and price for your applications.</p>
-            <p><a class="btn btn-outline-dark" href="https://go.microsoft.com/fwlink/?LinkId=301867">Learn more &raquo;</a></p>
-        </section>
+            <div class="col-lg-6 kroche-hero-right">
+                <div class="kroche-hero-showcase">
+                    <img src="@Url.Content("~/Imagenes/OsoKroche.png")" alt="Osito Kroche by Jenny" />
+                    <h4 class="font-editorial fw-bold mb-1" style="color: #4E2615;">Kroche by Jenny</h4>
+                    <p class="small text-muted mb-3">
+                        100% tejido a mano con hilos de algodón hipoalergénicos y patrones originales.
+                    </p>
+                    <span class="estado-disponible">
+                        <i class="bi bi-check-circle-fill me-1"></i> Pedidos y Cursos Abiertos
+                    </span>
+                </div>
+            </div>
+        </div>
     </div>
-</main>
+</section>
+
+<section class="container my-5 py-3">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+            <div class="kroche-card p-4 text-center" style="background: linear-gradient(180deg, #FFFDFB 0%, #FCE7EE 100%);">
+                <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #4E2615; color: #FFF;">
+                    Aprendizaje para todas las edades
+                </span>
+                <h2 class="h3 mb-3">De la primera cadeneta a tu primer amigurumi</h2>
+                <p class="text-muted mb-4">
+                    Nuestros talleres están diseñados con grupos reducidos, seguimiento personalizado por lección y descarga de patrones digitales en PDF para estudiantes matriculados.
+                </p>
+                <div class="row text-center g-2">
+                    <div class="col-4">
+                        <div class="p-2 rounded-4 bg-white shadow-sm">
+                            <strong class="d-block fs-4" style="color: #D86D8C;">100%</strong>
+                            <small class="text-muted">Artesanal</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded-4 bg-white shadow-sm">
+                            <strong class="d-block fs-4" style="color: #8BA368;">PDF</strong>
+                            <small class="text-muted">Patrones</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded-4 bg-white shadow-sm">
+                            <strong class="d-block fs-4" style="color: #D49A3A;">CRC ₡</strong>
+                            <small class="text-muted">Precios claros</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <span class="kroche-eyebrow">¿Qué encuentras en nuestra plataforma?</span>
+            <h2 class="mb-4" style="font-size: 2.2rem;">Nuestros Espacios</h2>
+
+            <div class="border-top" style="border-color: rgba(78, 38, 21, 0.18) !important;">
+                <a href="@Url.Action("ObtenerLaListaDeAmigurumis", "Amigurumis")" class="kroche-editorial-row">
+                    <div>
+                        <h3>Catálogo de Amigurumis</h3>
+                        <small class="text-muted">Consulta disponibilidad, medidas, materiales y precios en colones.</small>
+                    </div>
+                    <span class="kroche-editorial-arrow">&rarr;</span>
+                </a>
+
+                <a href="@Url.Action("About", "Home")" class="kroche-editorial-row">
+                    <div>
+                        <h3>Cursos y Talleres de Tejido</h3>
+                        <small class="text-muted">Modalidad recreativa y académica para niños, jóvenes y adultos mayores.</small>
+                    </div>
+                    <span class="kroche-editorial-arrow">&rarr;</span>
+                </a>
+
+                <a href="@Url.Action("About", "Home")" class="kroche-editorial-row">
+                    <div>
+                        <h3>Patrones y Guías Educativas</h3>
+                        <small class="text-muted">Material descargable y apoyo paso a paso en cada proyecto.</small>
+                    </div>
+                    <span class="kroche-editorial-arrow">&rarr;</span>
+                </a>
+
+                <a href="@Url.Action("Contact", "Home")" class="kroche-editorial-row">
+                    <div>
+                        <h3>Encargos y Atención Directa</h3>
+                        <small class="text-muted">Solicita información sobre piezas personalizadas o cupos disponibles.</small>
+                    </div>
+                    <span class="kroche-editorial-arrow">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,142 +1,422 @@
-﻿body {
-    background-color: white;
+﻿@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+
+:root {
+    --kroche-rosa: #EB87A3;
+    --kroche-rosa-hover: #D86D8C;
+    --kroche-rosa-suave: #FCE7EE;
+    --kroche-rosa-borde: #F5C2D1;
+    --kroche-cafe: #4E2615;
+    --kroche-cafe-suave: #7A4B3A;
+    --kroche-crema: #FAF4EE;
+    --kroche-crema-oscuro: #F2E6DA;
+    --kroche-blanco: #FFFDFB;
+    --kroche-verde: #8BA368;
+    --kroche-verde-hover: #758E53;
+    --kroche-dorado: #D49A3A;
+    --kroche-texto: #2D2420;
+}
+
+body {
+    background-color: var(--kroche-crema);
+    color: var(--kroche-texto);
+    font-family: 'Open Sans', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .font-editorial {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--kroche-cafe);
+}
+
+.kroche-topbar-strip {
+    background-color: var(--kroche-cafe);
+    color: #FFFDFB;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 0;
+}
+
+.kroche-navbar {
+    background-color: var(--kroche-blanco);
+    border-top: 1px solid rgba(78, 38, 21, 0.12);
+    border-bottom: 1px solid rgba(78, 38, 21, 0.15);
+    padding: 0.75rem 0;
+    box-shadow: 0 4px 20px rgba(78, 38, 21, 0.04);
+}
+
+.kroche-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+    .kroche-brand img {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--kroche-rosa-borde);
+        transition: transform 0.3s ease;
+    }
+
+    .kroche-brand:hover img {
+        transform: rotate(-5deg) scale(1.05);
+    }
+
+.kroche-brand-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--kroche-cafe);
+    line-height: 1.1;
+    display: block;
+}
+
+.kroche-brand-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--kroche-rosa-hover);
+    font-weight: 700;
+    display: block;
+}
+
+.kroche-nav-link {
+    color: var(--kroche-cafe) !important;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+    .kroche-nav-link:hover {
+        color: var(--kroche-rosa-hover) !important;
+    }
+
+    .kroche-nav-link::after {
+        content: "";
+        position: absolute;
+        left: 1rem;
+        right: 1rem;
+        bottom: 2px;
+        height: 2px;
+        background-color: var(--kroche-rosa);
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+    }
+
+    .kroche-nav-link:hover::after {
+        transform: scaleX(1);
+    }
+
+.kroche-hero-wrapper {
+    background-color: var(--kroche-blanco);
+    border-bottom: 1px solid rgba(78, 38, 21, 0.15);
+}
+
+.kroche-hero-left {
+    background-color: var(--kroche-crema);
+    padding: 4.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(78, 38, 21, 0.12);
+}
+
+.kroche-eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--kroche-rosa-hover);
+    margin-bottom: 0.75rem;
+}
+
+.kroche-hero-title {
+    font-size: 2.85rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--kroche-cafe);
+    margin-bottom: 1.25rem;
+}
+
+    .kroche-hero-title span {
+        color: var(--kroche-rosa-hover);
+        font-style: italic;
+    }
+
+.kroche-hero-right {
+    background: linear-gradient(135deg, #FCE7EE 0%, #F7D3DF 50%, #F3E5D8 100%);
+    padding: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.kroche-hero-showcase {
+    background: var(--kroche-blanco);
+    border-radius: 32px;
+    padding: 2rem;
+    box-shadow: 0 20px 45px rgba(78, 38, 21, 0.12);
+    border: 2px solid var(--kroche-rosa-borde);
+    text-align: center;
+    max-width: 380px;
+}
+
+    .kroche-hero-showcase img {
+        width: 230px;
+        height: 230px;
+        object-fit: contain;
+        margin-bottom: 1rem;
+    }
+
+.kroche-editorial-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 1.25rem;
+    border-bottom: 1px solid rgba(78, 38, 21, 0.18);
+    text-decoration: none;
+    color: var(--kroche-cafe);
+    transition: all 0.25s ease;
+}
+
+    .kroche-editorial-row:hover {
+        background-color: var(--kroche-rosa-suave);
+        padding-left: 1.75rem;
+        color: var(--kroche-cafe);
+    }
+
+    .kroche-editorial-row h3 {
+        margin: 0;
+        font-size: 1.65rem;
+    }
+
+.kroche-editorial-arrow {
+    font-size: 1.6rem;
+    color: var(--kroche-rosa-hover);
+    transition: transform 0.25s ease;
+}
+
+.kroche-editorial-row:hover .kroche-editorial-arrow {
+    transform: translateX(8px);
 }
 
 .kroche-title {
-    color: #5A2D1C;
-    font-size: 3rem;
-    font-weight: bold;
+    color: var(--kroche-cafe);
+    font-size: 2.6rem;
+    font-weight: 700;
 }
 
 .kroche-subtitle {
-    color: #D48AA2;
+    color: var(--kroche-cafe-suave);
     font-size: 1.1rem;
 }
 
 .kroche-card {
-    border: none;
-    border-radius: 25px;
+    border: 1px solid rgba(78, 38, 21, 0.08);
+    border-radius: 26px;
     overflow: hidden;
-    background: white;
-    box-shadow: 0px 8px 25px rgba(0,0,0,.08);
-    transition: 0.3s;
+    background: var(--kroche-blanco);
+    box-shadow: 0 10px 28px rgba(78, 38, 21, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
     .kroche-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0px 15px 30px rgba(248,175,195,.40);
+        transform: translateY(-6px);
+        box-shadow: 0 18px 36px rgba(235, 135, 163, 0.28);
     }
 
+.kroche-img-wrapper {
+    background: linear-gradient(180deg, #FDF2F5 0%, #FAF4EE 100%);
+    padding: 1.25rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(78, 38, 21, 0.06);
+}
+
 .kroche-img {
-    height: 280px;
-    object-fit: cover;
+    height: 230px;
+    width: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.kroche-card:hover .kroche-img {
+    transform: scale(1.04);
 }
 
 .kroche-name {
-    color: #5A2D1C;
-    font-weight: bold;
+    color: var(--kroche-cafe);
+    font-weight: 700;
+    font-size: 1.35rem;
 }
 
 .descripcion {
-    color: #6B6B6B;
+    color: #6B5B54;
+    font-size: 0.95rem;
 }
 
 .kroche-price {
-    color: #F39AB5;
-    font-size: 1.4rem;
-    font-weight: bold;
+    color: var(--kroche-rosa-hover);
+    font-size: 1.45rem;
+    font-weight: 700;
 }
 
 .btn-kroche {
-    background-color: #F39AB5;
-    color: white;
-    border-radius: 30px;
+    background-color: var(--kroche-rosa);
+    color: #FFFFFF;
     border: none;
+    padding: 0.7rem 1.6rem;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
 }
 
     .btn-kroche:hover {
-        background-color: #eb84a5;
-        color: white;
+        background-color: var(--kroche-rosa-hover);
+        color: #FFFFFF;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(216, 109, 140, 0.35);
+    }
+
+.btn-kroche-outline {
+    background-color: transparent;
+    color: var(--kroche-cafe);
+    border: 2px solid var(--kroche-cafe);
+    padding: 0.65rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+    .btn-kroche-outline:hover {
+        background-color: var(--kroche-cafe);
+        color: #FFFFFF;
     }
 
 .btn-ver {
-    background-color: #F39AB5;
+    background-color: var(--kroche-rosa);
     color: white;
-    border-radius: 15px;
+    border-radius: 14px;
+    font-weight: 600;
+    border: none;
 }
 
+    .btn-ver:hover {
+        background-color: var(--kroche-rosa-hover);
+        color: white;
+    }
+
 .btn-editar {
-    background-color: #A4B486;
+    background-color: var(--kroche-verde);
     color: white;
-    border-radius: 15px;
+    border-radius: 14px;
+    font-weight: 600;
+    border: none;
 }
+
+    .btn-editar:hover {
+        background-color: var(--kroche-verde-hover);
+        color: white;
+    }
 
 .btn-eliminar {
     background-color: #D96C75;
     color: white;
-    border-radius: 15px;
+    border-radius: 14px;
+    font-weight: 600;
+    border: none;
 }
+
+    .btn-eliminar:hover {
+        background-color: #C2555E;
+        color: white;
+    }
 
 .estado-disponible {
     background: #DFF3E3;
-    color: #2C7A4B;
-    padding: 6px 14px;
+    color: #1F6E3D;
+    padding: 5px 14px;
     border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
 }
 
 .estado-agotado {
     background: #FFF0C2;
     color: #8A6D1D;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.88rem;
 }
 
 .estado-desactivado {
     background: #FAD4D8;
     color: #A02C3A;
-    padding: 6px 14px;
+    padding: 5px 14px;
     border-radius: 20px;
-}
-
-.kroche-card {
-    background: white;
-    border-radius: 30px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+    font-weight: 700;
+    font-size: 0.88rem;
 }
 
 .preview-image {
-    width: 250px;
-    height: 250px;
-    border-radius: 20px;
-    object-fit: cover;
-    border: 5px solid #FFD6E0;
+    width: 230px;
+    height: 230px;
+    border-radius: 24px;
+    object-fit: contain;
+    background-color: var(--kroche-crema);
+    padding: 12px;
+    border: 3px solid var(--kroche-rosa-borde);
 }
 
 .kroche-input {
-    border-radius: 15px;
-    border: 2px solid #FFD6E0;
+    border-radius: 14px;
+    border: 2px solid var(--kroche-rosa-borde);
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+    background-color: #FFFFFF;
 }
 
     .kroche-input:focus {
-        border-color: #F8AFC3;
-        box-shadow: 0 0 10px rgba(248,175,195,.3);
+        border-color: var(--kroche-rosa-hover);
+        box-shadow: 0 0 0 0.22rem rgba(235, 135, 163, 0.25);
     }
 
-.btn-kroche {
-    background: #F8AFC3;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 25px;
-    font-weight: bold;
+label, .kroche-label {
+    color: var(--kroche-cafe);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: block;
 }
 
-    .btn-kroche:hover {
-        background: #e895ab;
+.kroche-footer {
+    background-color: var(--kroche-cafe);
+    color: #F7EDE2;
+    margin-top: 5rem;
+    padding: 3.5rem 0 2rem;
+}
+
+    .kroche-footer h5 {
+        font-family: 'Playfair Display', Georgia, serif;
+        color: #FCE7EE;
+        margin-bottom: 1rem;
     }
 
-label {
-    color: #5A2D1C;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
+    .kroche-footer a {
+        color: #F5C2D1;
+        text-decoration: none;
+    }
+
+        .kroche-footer a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
