@@ -1,19 +1,120 @@
 ﻿@{
-    ViewBag.Title = "Contact";
+    ViewBag.Title = "Contacto";
 }
-<main aria-labelledby="title">
-    <h2 id="title">@ViewBag.Title.</h2>
-    <h3>@ViewBag.Message</h3>
 
-    <address>
-        One Microsoft Way<br />
-        Redmond, WA 98052-6399<br />
-        <abbr title="Phone">P:</abbr>
-        425.555.0100
-    </address>
+<div class="container my-5">
+    <div class="text-center mx-auto mb-5" style="max-width: 700px;">
+        <span class="kroche-eyebrow">Estamos para ayudarte</span>
+        <h1 class="kroche-title mb-3">Contáctanos</h1>
+        <p class="kroche-subtitle">
+            ¿Te enamoraste de un amigurumi del catálogo o deseas información sobre los próximos horarios de talleres? Escríbenos.
+        </p>
+    </div>
 
-    <address>
-        <strong>Support:</strong>   <a href="mailto:Support@example.com">Support@example.com</a><br />
-        <strong>Marketing:</strong> <a href="mailto:Marketing@example.com">Marketing@example.com</a>
-    </address>
-</main>
+    <div class="row g-4">
+        <!-- Información de Contacto -->
+        <div class="col-lg-5">
+            <div class="kroche-card p-4 p-md-5 h-100" style="background-color: #FFFDFB;">
+                <h2 class="h3 mb-4">Información Directa</h2>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                         style="width: 48px; height: 48px; background-color: #FCE7EE; color: #D86D8C; font-size: 1.3rem;">
+                        <i class="bi bi-person-heart"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block" style="color: #4E2615;">Dirección y Talleres</strong>
+                        <span class="text-muted">Sra. Jenny Mata Pérez — Kroche by Jenny</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                         style="width: 48px; height: 48px; background-color: #E7F0DC; color: #6E874B; font-size: 1.3rem;">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block" style="color: #4E2615;">Ubicación</strong>
+                        <span class="text-muted">San José, Costa Rica (Talleres presenciales y en línea)</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-4">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                         style="width: 48px; height: 48px; background-color: #FBF0D9; color: #B88022; font-size: 1.3rem;">
+                        <i class="bi bi-envelope-fill"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block" style="color: #4E2615;">Correo Electrónico</strong>
+                        <a href="mailto:contacto@krochebyjenny.com" style="color: #D86D8C;">contacto@krochebyjenny.com</a>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
+                         style="width: 48px; height: 48px; background-color: #FCE7EE; color: #D86D8C; font-size: 1.3rem;">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+                    <div>
+                        <strong class="d-block" style="color: #4E2615;">Horario de Atención</strong>
+                        <span class="text-muted">Lunes a Sábado de 9:00 a.m. a 6:00 p.m.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario de Consulta -->
+        <div class="col-lg-7">
+            <div class="kroche-card p-4 p-md-5 h-100">
+                <h2 class="h3 mb-3">Envíanos un mensaje</h2>
+                <p class="text-muted mb-4">Completa los datos y te responderemos a la brevedad.</p>
+
+                <div id="alertaContacto" class="alert d-none rounded-4" style="background-color: #DFF3E3; color: #1F6E3D; border: none;">
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    <strong>¡Mensaje recibido!</strong> Gracias por contactar a Kroche by Jenny. Pronto te responderemos.
+                </div>
+
+                <form id="formContacto">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombreContacto">Nombre completo</label>
+                            <input type="text" id="nombreContacto" class="form-control kroche-input" placeholder="Ej. María Fernanda Solís" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="correoContacto">Correo electrónico</label>
+                            <input type="email" id="correoContacto" class="form-control kroche-input" placeholder="correo@ejemplo.com" required />
+                        </div>
+                        <div class="col-12">
+                            <label for="motivoContacto">Motivo de consulta</label>
+                            <select id="motivoContacto" class="form-select kroche-input">
+                                <option>Consulta sobre un amigurumi del catálogo</option>
+                                <option>Información de cursos y talleres de tejido</option>
+                                <option>Solicitud de encargo personalizado</option>
+                                <option>Otro mensaje</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="mensajeContacto">Mensaje</label>
+                            <textarea id="mensajeContacto" rows="4" class="form-control kroche-input" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                        </div>
+                        <div class="col-12 text-end mt-4">
+                            <button type="submit" class="btn btn-kroche px-4">
+                                <i class="bi bi-send-fill me-2"></i>Enviar Consulta
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        document.getElementById("formContacto").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("alertaContacto").classList.remove("d-none");
+            this.reset();
+        });
+    </script>
+}

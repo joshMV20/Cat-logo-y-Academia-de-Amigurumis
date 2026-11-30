@@ -1,0 +1,57 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Amigurumi.AmigurumiDto
+
+@{
+    ViewBag.Title = "Eliminar Amigurumi";
+    var rutaImg = (!string.IsNullOrEmpty(Model.ImagenPrincipal) && !Model.ImagenPrincipal.Contains("placeholder.com"))
+        ? Url.Content(Model.ImagenPrincipal)
+        : Url.Content("~/Imagenes/OsoKroche.png");
+}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <span class="kroche-eyebrow">Gestión de Catálogo</span>
+        <h1 class="kroche-title">Desactivar Amigurumi</h1>
+        <p class="kroche-subtitle">
+            Esta acción cambiará el estado de la pieza a <strong>Desactivado</strong> (borrado lógico) sin perder su historial.
+        </p>
+    </div>
+
+    <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 720px; border: 2px solid #FAD4D8;">
+        <div class="row g-4 align-items-center mb-4">
+            <div class="col-md-4 text-center">
+                <img src="@rutaImg"
+                     onerror="this.src='@Url.Content("~/Imagenes/OsoKroche.png")'"
+                     alt="@Model.Nombre"
+                     class="preview-image"
+                     style="width: 170px; height: 170px;" />
+            </div>
+
+            <div class="col-md-8">
+                <h3 class="kroche-name mb-2">@Model.Nombre</h3>
+                <p class="descripcion mb-3">@Model.Descripcion</p>
+
+                <ul class="list-unstyled small mb-0 d-grid gap-1">
+                    <li><strong>Tamaño:</strong> @Model.Tamano</li>
+                    <li><strong>Técnica:</strong> @Model.Tecnica</li>
+                    <li><strong>Precio:</strong> ₡@String.Format("{0:N0}", Model.Precio)</li>
+                    <li><strong>Estado actual:</strong> @Model.Estado</li>
+                </ul>
+            </div>
+        </div>
+
+        @using (Html.BeginForm("EliminarAmigurumi", "Amigurumis", new { id = Model.IdAmigurumi }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center">
+                @Html.ActionLink("← Cancelar y Volver", "ObtenerLaListaDeAmigurumis", null, new { @class = "btn btn-kroche-outline" })
+
+                <button type="submit" class="btn btn-eliminar px-4 py-2">
+                    <i class="bi bi-trash3-fill me-2"></i>Confirmar Desactivación
+                </button>
+            </div>
+        }
+    </div>
+</div>

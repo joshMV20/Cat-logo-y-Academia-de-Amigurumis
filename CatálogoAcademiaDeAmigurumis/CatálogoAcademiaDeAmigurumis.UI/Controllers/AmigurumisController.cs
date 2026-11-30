@@ -9,52 +9,69 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
 {
     public class AmigurumisController : Controller
     {
-        // GET: Amigurumis
+        // GET: Amigurumis 
+        public ActionResult Index()
+        {
+            return RedirectToAction("ObtenerLaListaDeAmigurumis");
+        }
+
+        // GET: Amigurumis/ObtenerLaListaDeAmigurumis
         public ActionResult ObtenerLaListaDeAmigurumis()
         {
             var lista = new List<AmigurumiDto>()
-    {
-        new AmigurumiDto()
-        {
-            IdAmigurumi = 1,
-            Nombre = "Conejo Rosa",
-            Descripcion = "Tejido a mano",
-            Tamano = "30 cm",
-            Tecnica = "Crochet",
-            Precio = 12000,
-            Estado = "Disponible",
-            ImagenPrincipal = "https://via.placeholder.com/300x250"
-        },
-
-        new AmigurumiDto()
-        {
-            IdAmigurumi = 2,
-            Nombre = "Oso Panda",
-            Descripcion = "Hecho en algodón",
-            Tamano = "25 cm",
-            Tecnica = "Amigurumi",
-            Precio = 18000,
-            Estado = "Agotado",
-            ImagenPrincipal = "https://via.placeholder.com/300x250"
-        }
-    };
+            {
+                new AmigurumiDto()
+                {
+                    IdAmigurumi = 1,
+                    Nombre = "Conejo Rosa",
+                    Descripcion = "Tejido a mano",
+                    Tamano = "30 cm",
+                    Tecnica = "Crochet",
+                    Precio = 12000,
+                    Estado = "Disponible",
+                    ImagenPrincipal = "~/Imagenes/OsoKroche.png"
+                },
+                new AmigurumiDto()
+                {
+                    IdAmigurumi = 2,
+                    Nombre = "Oso Panda",
+                    Descripcion = "Hecho en algodón",
+                    Tamano = "25 cm",
+                    Tecnica = "Amigurumi",
+                    Precio = 18000,
+                    Estado = "Agotado",
+                    ImagenPrincipal = "~/Imagenes/OsoKroche.png"
+                }
+            };
 
             return View(lista);
         }
 
-        // GET: Amigurumis/Details/5
-        public ActionResult Details(int id)
+        // GET: Amigurumis/DetalleAmigurumi/5
+        public ActionResult DetalleAmigurumi(int id)
         {
-            return View();
+            var ejemplo = new AmigurumiDto
+            {
+                IdAmigurumi = id,
+                Nombre = "Conejo Rosa",
+                Descripcion = "Tejido a mano",
+                Tamano = "30 cm",
+                Tecnica = "Crochet",
+                Precio = 12000,
+                Estado = "Disponible",
+                ImagenPrincipal = "~/Imagenes/OsoKroche.png"
+            };
+
+            return View(ejemplo);
         }
 
-        // GET: Amigurumis/Create
+        // GET: Amigurumis/AgregarAmigurumi
         public ActionResult AgregarAmigurumi()
         {
             return View();
         }
 
-        // POST: Amigurumis/Create
+        // POST: Amigurumis/AgregarAmigurumi
         [HttpPost]
         public ActionResult AgregarAmigurumi(FormCollection collection)
         {
@@ -62,7 +79,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             {
                 // TODO: Add insert logic here
 
-                return RedirectToAction("Index");
+                return RedirectToAction("ObtenerLaListaDeAmigurumis");
             }
             catch
             {
@@ -70,25 +87,25 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             }
         }
 
-        // GET: Amigurumis/Edit/5
+        // GET: Amigurumis/EditarAmigurumi/5
         public ActionResult EditarAmigurumi(int id)
         {
             var ejemplo = new AmigurumiDto
             {
-                IdAmigurumi = 1,
+                IdAmigurumi = id,
                 Nombre = "Oso Tejido",
                 Descripcion = "Producto de demostración",
                 Tamano = "25 cm",
                 Tecnica = "Crochet",
                 Precio = 15000,
                 Estado = "Disponible",
-                ImagenPrincipal = "~/Imagenes/OsoKroche.jpg"
+                ImagenPrincipal = "~/Imagenes/OsoKroche.png"
             };
 
             return View(ejemplo);
         }
 
-        // POST: Amigurumis/Edit/5
+        // POST: Amigurumis/EditarAmigurumi/5
         [HttpPost]
         public ActionResult EditarAmigurumi(int id, FormCollection collection)
         {
@@ -96,7 +113,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             {
                 // TODO: Add update logic here
 
-                return RedirectToAction("Index");
+                return RedirectToAction("ObtenerLaListaDeAmigurumis");
             }
             catch
             {
@@ -104,21 +121,33 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             }
         }
 
-        // GET: Amigurumis/Delete/5
-        public ActionResult Delete(int id)
+        // GET: Amigurumis/EliminarAmigurumi/5
+        public ActionResult EliminarAmigurumi(int id)
         {
-            return View();
+            var ejemplo = new AmigurumiDto
+            {
+                IdAmigurumi = id,
+                Nombre = "Conejo Rosa",
+                Descripcion = "Tejido a mano",
+                Tamano = "30 cm",
+                Tecnica = "Crochet",
+                Precio = 12000,
+                Estado = "Disponible",
+                ImagenPrincipal = "~/Imagenes/OsoKroche.png"
+            };
+
+            return View(ejemplo);
         }
 
-        // POST: Amigurumis/Delete/5
+        // POST: Amigurumis/EliminarAmigurumi/5
         [HttpPost]
-        public ActionResult Delete(int id, FormCollection collection)
+        public ActionResult EliminarAmigurumi(int id, FormCollection collection)
         {
             try
             {
                 // TODO: Add delete logic here
 
-                return RedirectToAction("Index");
+                return RedirectToAction("ObtenerLaListaDeAmigurumis");
             }
             catch
             {
