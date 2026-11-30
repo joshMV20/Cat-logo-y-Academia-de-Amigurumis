@@ -1,0 +1,201 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.ModificacionCursoDTO
+@{
+    ViewBag.Title = "Modificar Curso con Inscritos";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="kroche-title">
+            📚 Modificación de Curso
+        </h1>
+
+        <p class="kroche-subtitle">
+            Actualización de fecha, horario o modalidad.
+        </p>
+
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="alert alert-warning shadow">
+
+            <h5>
+                ⚠ Atención
+            </h5>
+
+            Este curso posee estudiantes inscritos.
+
+            Los cambios realizados serán registrados en la bitácora y notificados a todos los participantes.
+
+        </div>
+
+        <div class="kroche-card p-5">
+
+            <div class="mb-4 text-center">
+
+                <h3 style="color:#5A2D1C;">
+                     Estudiantes Inscritos
+                </h3>
+
+                <span class="badge bg-danger fs-5">
+                    @Model.CantidadInscritos Inscritos
+                </span>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="comparacion-card">
+
+                        <h4>
+                            📋 Información Actual
+                        </h4>
+
+                        <hr />
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            @Model.FechaAnterior.ToShortDateString()
+                        </p>
+
+                        <p>
+                            <strong>Horario:</strong>
+                            @Model.HorarioAnterior
+                        </p>
+
+                        <p>
+                            <strong>Modalidad:</strong>
+                            @Model.ModalidadAnterior
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="comparacion-card">
+
+                        <h4>
+                             Nueva Información
+                        </h4>
+
+                        <hr />
+
+                        <div class="mb-3">
+
+                            <label class="kroche-label">
+                                Nueva Fecha
+                            </label>
+
+                            @Html.TextBoxFor(
+                                m => m.FechaNueva,
+                                "{0:yyyy-MM-dd}",
+                                new
+                                {
+                                    type = "date",
+                                    @class = "form-control kroche-input"
+                                })
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="kroche-label">
+                                Nuevo Horario
+                            </label>
+
+                            @Html.TextBoxFor(
+                                m => m.HorarioNuevo,
+                                new
+                                {
+                                    @class = "form-control kroche-input"
+                                })
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="kroche-label">
+                                Nueva Modalidad
+                            </label>
+
+                            @Html.DropDownListFor(
+                                m => m.ModalidadNueva,
+                                new List<SelectListItem>
+                                {
+                                    new SelectListItem
+                                    {
+                                        Text="Virtual",
+                                        Value="Virtual"
+                                    },
+
+                                    new SelectListItem
+                                    {
+                                        Text="Presencial",
+                                        Value="Presencial"
+                                    },
+
+                                    new SelectListItem
+                                    {
+                                        Text="Híbrida",
+                                        Value="Hibrida"
+                                    }
+                                },
+                                new
+                                {
+                                    @class = "form-control kroche-input"
+                                })
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="alert alert-info">
+
+                📧 Se notificará automáticamente a
+
+                <strong>
+                    @Model.CantidadInscritos estudiantes
+                </strong>
+
+                sobre las modificaciones del curso.
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+                @Html.ActionLink(
+                    "← Volver",
+                    "ObtenerLaListaDeCursos",
+                    null,
+                    new
+                    {
+                        @class = "btn btn-secondary"
+                    })
+
+                <button class="btn btn-kroche">
+
+                    💾 Guardar Cambios y Notificar
+
+                </button>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

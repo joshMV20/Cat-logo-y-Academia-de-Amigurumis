@@ -1,0 +1,142 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto>
+
+@{
+    ViewBag.Title = "Cursos y Talleres";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="kroche-title">
+            🧶 Cursos y Talleres
+        </h1>
+
+        <p class="kroche-subtitle">
+            Aprende crochet, amigurumis y nuevas técnicas de tejido.
+        </p>
+
+        <br />
+
+        @Html.ActionLink(
+            "➕ Nuevo Curso",
+            "RegistrarCurso",
+            null,
+            new { @class = "btn btn-kroche" })
+
+    </div>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+
+            <div class="col-lg-4 col-md-6 mb-4">
+
+                <div class="card kroche-card h-100">
+
+                    <img src="~/Imagenes/OsoKroche.png"
+                         class="card-img-top curso-img" />
+
+                    <div class="card-body">
+
+                        <h3 class="curso-titulo">
+                            @item.Nombre
+                        </h3>
+
+                        <p class="curso-descripcion">
+                            @item.Descripcion
+                        </p>
+
+                        <hr />
+
+                        <p>
+                             <strong>Nivel:</strong>
+                            @item.Nivel
+                        </p>
+
+                        <p>
+                             <strong>Modalidad:</strong>
+                            @item.Modalidad
+                        </p>
+
+                        <p>
+                             <strong>Inicio:</strong>
+                            @item.FechaInicio.ToShortDateString()
+                        </p>
+
+                        <p>
+                             <strong>Hora:</strong>
+                            @item.HoraInicio
+                        </p>
+
+                        <p>
+                             <strong>Cupos:</strong>
+                            @item.CuposDisponibles / @item.CupoMaximo
+                        </p>
+
+                        @if (item.Estado == "Activo")
+                        {
+                            <span class="estado-disponible">
+                                Activo
+                            </span>
+                        }
+                        else if (item.Estado == "Finalizado")
+                        {
+                            <span class="estado-agotado">
+                                Finalizado
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="estado-desactivado">
+                                Cancelado
+                            </span>
+                        }
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+
+                        <div class="d-grid gap-2">
+
+                            @Html.ActionLink(
+                                " Detalles",
+                                "DetalleCurso",
+                                new { id = item.IdCurso },
+                                new { @class = "btn btn-ver" })
+
+                            @Html.ActionLink(
+                                " Editar",
+                                "EditarCurso",
+                                new { id = item.IdCurso },
+                                new { @class = "btn btn-editar" })
+
+                            @Html.ActionLink(
+                                " Cancelar Curso",
+                                "CancelarCurso",
+                                new { id = item.IdCurso },
+                                new { @class = "btn btn-eliminar" })
+
+
+                            <div class="col-6 d-grid">
+                                @Html.ActionLink(
+                                    "Editar Curso con Inscritos (Boton provisional)",
+                                    "EditarCursoConInscritos",
+                                    new { id = item.IdCurso },
+                                    new { @class = "btn btn-eliminar" })
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        }
+
+    </div>
+
+</div>

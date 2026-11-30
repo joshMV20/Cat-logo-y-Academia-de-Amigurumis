@@ -1,4 +1,5 @@
 ﻿using CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Amigurumi;
+using CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -120,6 +121,8 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
                 return View();
             }
         }
+
+
 
         // GET: Amigurumis/EliminarAmigurumi/5
         public ActionResult EliminarAmigurumi(int id)

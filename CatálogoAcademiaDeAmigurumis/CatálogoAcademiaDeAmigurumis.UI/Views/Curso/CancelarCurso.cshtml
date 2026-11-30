@@ -1,0 +1,137 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Cancelar Curso";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="kroche-title">
+            🚫 Cancelar Curso
+        </h1>
+
+        <p class="kroche-subtitle">
+            Confirme la cancelación del curso o taller.
+        </p>
+
+    </div>
+
+    <div class="alert alert-warning shadow-sm">
+
+        <strong>⚠ Atención:</strong>
+
+        Esta acción no eliminará el curso.
+
+        El sistema conservará las inscripciones existentes,
+        actualizará el estado del curso a <strong>Cancelado</strong>
+        y notificará a los estudiantes inscritos.
+
+    </div>
+
+    <div class="kroche-card p-5">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <p>
+                    <strong> Curso:</strong>
+                    @Model.Nombre
+                </p>
+
+                <p>
+                    <strong> Nivel:</strong>
+                    @Model.Nivel
+                </p>
+
+                <p>
+                    <strong> Modalidad:</strong>
+                    @Model.Modalidad
+                </p>
+
+                <p>
+                    <strong> Fecha Inicio:</strong>
+                    @Model.FechaInicio.ToShortDateString()
+                </p>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <p>
+                    <strong> Horario:</strong>
+                    @Model.HoraInicio
+                </p>
+
+                <p>
+                    <strong> Cupo Máximo:</strong>
+                    @Model.CupoMaximo
+                </p>
+
+                <p>
+                    <strong>✅ Cupos Disponibles:</strong>
+                    @Model.CuposDisponibles
+                </p>
+
+                <p>
+                    <strong> Estado Actual:</strong>
+
+                    <span class="badge bg-success">
+                        @Model.Estado
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <div class="alert alert-info">
+
+            📧 Los estudiantes matriculados recibirán una notificación
+            informando la cancelación del curso.
+
+        </div>
+
+        <div class="mb-4">
+
+            <label class="kroche-label">
+                Motivo de Cancelación
+            </label>
+
+            <textarea class="form-control kroche-input"
+                      rows="4"
+                      placeholder="Ingrese el motivo de la cancelación...">
+            </textarea>
+
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="d-flex justify-content-between">
+
+                @Html.ActionLink(
+                    "← Volver",
+                    "ObtenerLaListaDeCursos",
+                    null,
+                    new
+                    {
+                        @class = "btn btn-secondary"
+                    })
+
+                <input type="submit"
+                       value=" Cancelar Curso"
+                       class="btn btn-danger btn-lg" />
+
+            </div>
+        }
+
+    </div>
+
+</div>

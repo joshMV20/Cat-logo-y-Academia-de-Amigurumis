@@ -1,0 +1,304 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Registrar Curso";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="kroche-title">
+            🧶 Registrar Curso
+        </h1>
+
+        <p class="kroche-subtitle">
+            Cree un nuevo curso o taller para la academia.
+        </p>
+
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="kroche-card p-5">
+
+            @Html.ValidationSummary(
+                true,
+                "",
+                new { @class = "text-danger" })
+
+            <div class="mb-4">
+
+                <label class="kroche-label">
+                    Nombre del Curso
+                </label>
+
+                @Html.TextBoxFor(
+                    m => m.Nombre,
+                    new
+                    {
+                        @class = "form-control kroche-input",
+                        placeholder = "Crochet Básico"
+                    })
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="kroche-label">
+                    Descripción
+                </label>
+
+                @Html.TextAreaFor(
+                    m => m.Descripcion,
+                    4,
+                    1,
+                    new
+                    {
+                        @class = "form-control kroche-input",
+                        placeholder = "Descripción del curso"
+                    })
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Nivel
+                    </label>
+
+                    @Html.DropDownListFor(
+                        m => m.Nivel,
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem
+                            {
+                                Text="Principiante",
+                                Value="Principiante"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Intermedio",
+                                Value="Intermedio"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Avanzado",
+                                Value="Avanzado"
+                            }
+
+                        },
+                        "Seleccione un nivel",
+                        new
+                        {
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Modalidad
+                    </label>
+
+                    @Html.DropDownListFor(
+                        m => m.Modalidad,
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem
+                            {
+                                Text="Virtual",
+                                Value="Virtual"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Presencial",
+                                Value="Presencial"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Híbrida",
+                                Value="Hibrida"
+                            }
+
+                        },
+                        "Seleccione la modalidad",
+                        new
+                        {
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Fecha de Inicio
+                    </label>
+
+                    @Html.TextBoxFor(
+                        m => m.FechaInicio,
+                        "{0:yyyy-MM-dd}",
+                        new
+                        {
+                            type = "date",
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Hora de Inicio
+                    </label>
+
+                    @Html.TextBoxFor(
+                        m => m.HoraInicio,
+                        new
+                        {
+                            type = "time",
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Cupo Máximo
+                    </label>
+
+                    @Html.TextBoxFor(
+                        m => m.CupoMaximo,
+                        new
+                        {
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Cupos Disponibles
+                    </label>
+
+                    @Html.TextBoxFor(
+                        m => m.CuposDisponibles,
+                        new
+                        {
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Estado
+                    </label>
+
+                    @Html.DropDownListFor(
+                        m => m.Estado,
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem
+                            {
+                                Text="Activo",
+                                Value="Activo"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Programado",
+                                Value="Programado"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Finalizado",
+                                Value="Finalizado"
+                            },
+
+                            new SelectListItem
+                            {
+                                Text="Cancelado",
+                                Value="Cancelado"
+                            }
+
+                        },
+                        "Seleccione un estado",
+                        new
+                        {
+                            @class = "form-control kroche-input"
+                        })
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label class="kroche-label">
+                        Docente Asignado
+                    </label>
+
+                    @Html.TextBoxFor(
+                        m => m.IdDocente,
+                        new
+                        {
+                            @class = "form-control kroche-input",
+                            placeholder = "Id del docente"
+                        })
+
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+
+                @Html.ActionLink(
+                    "← Volver",
+                    "ObtenerLaListaDeCursos",
+                    null,
+                    new { @class = "btn btn-secondary" })
+
+                <input type="submit"
+                       value=" Registrar Curso"
+                       class="btn btn-kroche" />
+
+            </div>
+
+        </div>
+
+    }
+
+</div>

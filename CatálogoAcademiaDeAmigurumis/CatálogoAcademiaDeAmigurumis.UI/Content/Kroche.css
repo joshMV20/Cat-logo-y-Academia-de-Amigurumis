@@ -420,3 +420,61 @@ label, .kroche-label {
             color: #FFFFFF;
             text-decoration: underline;
         }
+
+
+/*CURSO*/
+
+.curso-img {
+    height: 230px;
+    object-fit: cover;
+}
+
+.curso-titulo {
+    color: #5A2D1C;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.curso-descripcion {
+    color: #666;
+    min-height: 60px;
+}
+
+.comparacion-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    min-height: 320px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+    .comparacion-card h4 {
+        color: #5A2D1C;
+        font-weight: bold;
+    }
+
+.alert-warning {
+    border: none;
+    border-radius: 20px;
+}
+
+.alert-info {
+    border: none;
+    border-radius: 20px;
+}
+
+.alert-warning {
+    border: none;
+    border-radius: 20px;
+    background: #FFF3CD;
+}
+
+.alert-info {
+    border: none;
+    border-radius: 20px;
+}
+
+.btn-danger {
+    border-radius: 20px;
+    padding: 12px 25px;
+}
