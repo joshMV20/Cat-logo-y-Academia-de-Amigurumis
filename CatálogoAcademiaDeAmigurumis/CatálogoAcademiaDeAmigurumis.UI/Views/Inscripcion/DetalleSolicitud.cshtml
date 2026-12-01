@@ -1,0 +1,108 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Inscripcion.InscripcionACursoDto
+
+@{
+    ViewBag.Title = "Detalle de Solicitud";
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+        <span class="kroche-eyebrow">Solicitud de Inscripción</span>
+        <h1 class="kroche-title">Detalle de la Solicitud</h1>
+        <p class="kroche-subtitle">
+            Información completa de la inscripción realizada al curso.
+        </p>
+    </div>
+
+    <div class="kroche-card p-4 p-md-5">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <label class="kroche-label">Curso</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.IdCurso)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="kroche-label">Estudiante</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.IdEstudiante)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="kroche-label">Nombre Completo</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.NombreCompleto)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="kroche-label">Correo Electrónico</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.CorreoElectronico)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="kroche-label">Teléfono</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.Telefono)
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <label class="kroche-label">Fecha de Solicitud</label>
+                <div class="kroche-input">
+                    @Html.DisplayFor(model => model.FechaSolicitud)
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <label class="kroche-label">Estado</label>
+
+                @if (Model.Estado == "Pendiente")
+                {
+                    <span class="estado-agotado">
+                        @Model.Estado
+                    </span>
+                }
+                else if (Model.Estado == "Aprobada")
+                {
+                    <span class="estado-disponible">
+                        @Model.Estado
+                    </span>
+                }
+                else
+                {
+                    <span class="estado-desactivado">
+                        @Model.Estado
+                    </span>
+                }
+            </div>
+
+        </div>
+
+        <hr class="my-4" />
+
+        <div class="d-flex flex-wrap gap-3">
+
+            @Html.ActionLink(
+                "Editar Solicitud",
+                "EditarSolicitud",
+                new { id = Model.IdEstudiante },
+                new { @class = "btn btn-editar" })
+
+            @Html.ActionLink(
+                "Volver al Listado",
+                "MisSolicitudes",
+                null,
+                new { @class = "btn btn-kroche-outline" })
+
+        </div>
+
+    </div>
+
+</div>

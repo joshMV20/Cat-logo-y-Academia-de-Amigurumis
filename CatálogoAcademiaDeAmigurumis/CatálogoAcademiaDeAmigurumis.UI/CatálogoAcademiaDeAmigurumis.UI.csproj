@@ -136,6 +136,7 @@
     <Compile Include="Controllers\AmigurumisController.cs" />
     <Compile Include="Controllers\CursoController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InscripcionController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -204,6 +205,11 @@
     <Content Include="Views\Curso\RegistrarCurso.cshtml" />
     <Content Include="Views\Curso\ObtenerLaListaDeCursos.cshtml" />
     <Content Include="Views\Curso\EditarCursoConInscritos.cshtml" />
+    <Content Include="Views\Curso\DetalleCurso.cshtml" />
+    <Content Include="Views\Inscripcion\RegistrarInscripcion.cshtml" />
+    <Content Include="Views\Inscripcion\DetalleSolicitud.cshtml" />
+    <Content Include="Views\Inscripcion\MisSolicitudes.cshtml" />
+    <Content Include="Views\Inscripcion\CancelarSolicitud.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

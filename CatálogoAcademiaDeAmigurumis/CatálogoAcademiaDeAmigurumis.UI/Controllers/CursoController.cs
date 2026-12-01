@@ -47,9 +47,34 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         }
 
         // GET: Curso/Details/5
-        public ActionResult Details(int id)
+        public ActionResult DetalleCurso(int id)
         {
-            return View();
+            var curso = new CursoDto
+            {
+                IdCurso = id,
+                Nombre = "Amigurumis para Principiantes",
+
+                Descripcion =
+                    "Aprende desde cero las técnicas básicas para crear amigurumis y figuras tejidas a crochet.",
+
+                Nivel = "Principiante",
+
+                Modalidad = "Virtual",
+
+                FechaInicio = DateTime.Today.AddDays(15),
+
+                HoraInicio = new TimeSpan(18, 0, 0),
+
+                CupoMaximo = 20,
+
+                CuposDisponibles = 8,
+
+                Estado = "Activo",
+
+                IdDocente = 1
+            };
+
+            return View(curso);
         }
 
         // GET: Curso/Create

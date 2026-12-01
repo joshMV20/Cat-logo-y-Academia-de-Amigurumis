@@ -478,3 +478,12 @@ label, .kroche-label {
     border-radius: 20px;
     padding: 12px 25px;
 }
+
+.kroche-input {
+    width: 100%;
+    max-width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+}

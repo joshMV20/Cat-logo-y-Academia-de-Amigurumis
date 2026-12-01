@@ -114,22 +114,22 @@
         {
             @Html.AntiForgeryToken()
 
-            <div class="d-flex justify-content-between">
+    <div class="d-flex justify-content-between">
 
-                @Html.ActionLink(
-                    "← Volver",
-                    "ObtenerLaListaDeCursos",
-                    null,
-                    new
-                    {
-                        @class = "btn btn-secondary"
-                    })
+        @Html.ActionLink(
+"← Volver a Cursos",
+"ObtenerLaListaDeCursos",
+null,
+new
+{
+@class = "btn btn-kroche-outline"
+})
 
-                <input type="submit"
-                       value=" Cancelar Curso"
-                       class="btn btn-danger btn-lg" />
+        <input type="submit"
+               value=" Cancelar Curso"
+               class="btn btn-danger btn-lg" />
 
-            </div>
+    </div>
         }
 
     </div>
