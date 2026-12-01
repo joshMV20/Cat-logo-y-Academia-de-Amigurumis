@@ -1,0 +1,104 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.MaterialEducativo.MaterialEducativoDto>
+
+@{
+    ViewBag.Title = "Gestión de Materiales Educativos";
+}
+
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="kroche-eyebrow">Recursos Didácticos</span>
+            <h1 class="kroche-title mb-1">Materiales Educativos</h1>
+            <p class="kroche-subtitle mb-0">Sube patrones en PDF, imágenes de apoyo o enlaces de video (máx. 10 MB).</p>
+        </div>
+
+        @Html.ActionLink("Ver Vista Estudiante", "ConsultarMateriales", null, new { @class = "btn btn-kroche-outline" })
+    </div>
+
+    @if (TempData["MensajeMaterial"] != null)
+    {
+        <div class="alert alert-success rounded-4 mb-4">@TempData["MensajeMaterial"]</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="kroche-card p-4">
+                <h4 class="kroche-name mb-3">Publicar Nuevo Recurso</h4>
+
+                @using (Html.BeginForm("SubirMaterial", "Materiales", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Curso Asociado</label>
+                        <select name="IdCurso" class="form-select kroche-input">
+                            <option value="1">Iniciación al Amigurumi desde Cero</option>
+                            <option value="2">Taller de Personajes y Articulaciones</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Título del Material</label>
+                        <input type="text" name="Nombre" class="form-control kroche-input" required placeholder="Ej. Patrón Conejo Rosa PDF" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Tipo de Recurso</label>
+                        <select name="Tipo" class="form-select kroche-input">
+                            <option value="PDF">Documento PDF (Patrón / Guía)</option>
+                            <option value="Imagen">Imagen / Diagrama (JPG / PNG)</option>
+                            <option value="Enlace Externo">Enlace Externo (Video / Drive)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Archivo (Máx. 10 MB)</label>
+                        <input type="file" name="ArchivoMaterial" accept=".pdf,.jpg,.jpeg,.png" class="form-control kroche-input" />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="kroche-label">O Enlace Externo (URL)</label>
+                        <input type="url" name="UrlExterna" class="form-control kroche-input" placeholder="https://..." />
+                    </div>
+
+                    <button type="submit" class="btn btn-kroche w-100">📤 Publicar Material</button>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="kroche-card p-4">
+                <h4 class="kroche-name mb-3">Recursos Publicados</h4>
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead style="background-color:#FCE7EE; color:#4E2615;">
+                            <tr>
+                                <th>Material</th>
+                                <th>Tipo</th>
+                                <th>Estado</th>
+                                <th class="text-end">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><strong>@item.Nombre</strong></td>
+                                    <td>@item.Tipo</td>
+                                    <td><span class="estado-disponible">@item.Estado</span></td>
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-eliminar btn-sm"
+                                                onclick="alert('Recurso deshabilitado.')">
+                                            Deshabilitar
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

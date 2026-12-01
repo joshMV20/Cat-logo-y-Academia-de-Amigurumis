@@ -1,0 +1,87 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Editar Curso";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <span class="kroche-eyebrow">Administración Académica</span>
+        <h1 class="kroche-title">Editar Curso o Taller</h1>
+        <p class="kroche-subtitle">Si el curso posee estudiantes inscritos, se les notificará automáticamente cualquier cambio de horario o modalidad.</p>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.IdCurso)
+
+        <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 850px;">
+            <div class="mb-3">
+                <label class="kroche-label">Nombre del Curso</label>
+                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control kroche-input" })
+            </div>
+
+            <div class="mb-3">
+                <label class="kroche-label">Descripción</label>
+                @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control kroche-input", rows = "3" })
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="kroche-label">Nivel</label>
+                    @Html.DropDownListFor(m => m.Nivel, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Principiante", Value = "Principiante" },
+                        new SelectListItem { Text = "Intermedio", Value = "Intermedio" },
+                        new SelectListItem { Text = "Avanzado", Value = "Avanzado" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Modalidad</label>
+                    @Html.DropDownListFor(m => m.Modalidad, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Presencial", Value = "Presencial" },
+                        new SelectListItem { Text = "Virtual", Value = "Virtual" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Estado</label>
+                    @Html.DropDownListFor(m => m.Estado, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Borrador", Value = "Borrador" },
+                        new SelectListItem { Text = "Programado", Value = "Programado" },
+                        new SelectListItem { Text = "En ejecución", Value = "En ejecución" },
+                        new SelectListItem { Text = "Finalizado", Value = "Finalizado" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="kroche-label">Fecha de Inicio</label>
+                    @Html.TextBoxFor(m => m.FechaInicio, "{0:yyyy-MM-dd}", new { @class = "form-control kroche-input", type = "date" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Horario</label>
+                    @Html.TextBoxFor(m => m.HoraInicio, new { @class = "form-control kroche-input" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Cupo Máximo</label>
+                    @Html.TextBoxFor(m => m.CupoMaximo, new { @class = "form-control kroche-input", type = "number", min = "1" })
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center">
+                @Html.ActionLink("← Cancelar", "ObtenerLaListaDeCursos", null, new { @class = "btn btn-kroche-outline" })
+                <button type="submit" class="btn btn-editar px-4 py-2">💾 Guardar Cambios</button>
+            </div>
+        </div>
+    }
+</div>

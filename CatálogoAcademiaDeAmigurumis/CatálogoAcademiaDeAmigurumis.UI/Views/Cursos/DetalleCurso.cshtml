@@ -1,0 +1,55 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = Model.Nombre;
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        @Html.ActionLink("← Volver a Cursos y Talleres", "ObtenerLaListaDeCursos", null, new { @class = "btn btn-kroche-outline" })
+    </div>
+
+    <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 900px;">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <span class="kroche-eyebrow mb-0">Programa Formativo #@Model.IdCurso</span>
+            <span class="estado-disponible">@Model.Estado · @Model.Modalidad</span>
+        </div>
+
+        <h1 class="kroche-title mb-3" style="font-size: 2.3rem;">@Model.Nombre</h1>
+        <p class="lead mb-4" style="color: #5E4E47;">@Model.Descripcion</p>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3 col-6">
+                <div class="p-3 rounded-4 h-100" style="background-color: #FAF4EE;">
+                    <small class="text-muted d-block">Nivel</small>
+                    <strong style="color: #4E2615;">@Model.Nivel</strong>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 rounded-4 h-100" style="background-color: #FAF4EE;">
+                    <small class="text-muted d-block">Fecha de Inicio</small>
+                    <strong style="color: #4E2615;">@Model.FechaInicio.ToString("dd/MM/yyyy")</strong>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 rounded-4 h-100" style="background-color: #FAF4EE;">
+                    <small class="text-muted d-block">Horario</small>
+                    <strong style="color: #4E2615;">@Model.HoraInicio</strong>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="p-3 rounded-4 h-100" style="background-color: #FCE7EE;">
+                    <small class="text-muted d-block">Cupos Disponibles</small>
+                    <strong style="color: #4E2615;">@Model.CuposDisponibles / @Model.CupoMaximo</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3">
+            @Html.ActionLink("Solicitar Inscripción en este Curso", "SolicitarInscripcion", "Inscripciones", new { idCurso = Model.IdCurso }, new { @class = "btn btn-kroche flex-grow-1" })
+            @Html.ActionLink("Editar Curso", "EditarCurso", new { id = Model.IdCurso }, new { @class = "btn btn-editar px-4" })
+            @Html.ActionLink("Pasar Asistencia", "RegistrarAsistencia", "Asistencias", new { idCurso = Model.IdCurso }, new { @class = "btn btn-kroche-outline px-4" })
+            @Html.ActionLink("Evaluaciones y Notas", "GestionarActividades", "Evaluaciones", null, new { @class = "btn btn-kroche-outline px-4" })
+        </div>
+    </div>
+</div>

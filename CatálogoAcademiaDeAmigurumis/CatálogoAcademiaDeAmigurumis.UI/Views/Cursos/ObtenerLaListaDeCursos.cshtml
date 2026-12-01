@@ -1,0 +1,146 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto>
+
+@{
+    ViewBag.Title = "Cursos y Talleres";
+}
+
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="kroche-eyebrow">Academia de Tejido</span>
+            <h1 class="kroche-title mb-1">Cursos y Talleres</h1>
+            <p class="kroche-subtitle mb-0">
+                Aprende crochet y amigurumi paso a paso con acompañamiento personalizado.
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            @Html.ActionLink("📋 Gestionar Inscripciones", "GestionarInscripciones", "Inscripciones", null, new { @class = "btn btn-kroche-outline" })
+            @Html.ActionLink("➕ Nuevo Curso", "AgregarCurso", null, new { @class = "btn btn-kroche shadow-sm" })
+        </div>
+    </div>
+
+    <!-- Barra de Filtros (HU-04) -->
+    <div class="kroche-card p-3 p-md-4 mb-5" style="background-color: #FFFDFB;">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <input type="text" id="buscadorCursos" class="form-control kroche-input"
+                       placeholder="Buscar taller por nombre..." />
+            </div>
+            <div class="col-md-3">
+                <select id="filtroNivel" class="form-select kroche-input">
+                    <option value="TODOS">Todos los niveles</option>
+                    <option value="Principiante">Principiante</option>
+                    <option value="Intermedio">Intermedio</option>
+                    <option value="Avanzado">Avanzado</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select id="filtroModalidad" class="form-select kroche-input">
+                    <option value="TODOS">Todas las modalidades</option>
+                    <option value="Presencial">Presencial</option>
+                    <option value="Virtual">Virtual</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Listado de Cursos -->
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            var sinCupo = item.CuposDisponibles <= 0 && item.Estado == "Programado";
+
+            <div class="col-lg-4 col-md-6 mb-4 tarjeta-curso"
+                 data-nombre="@item.Nombre.ToLower()"
+                 data-nivel="@item.Nivel"
+                 data-modalidad="@item.Modalidad">
+
+                <div class="card kroche-card h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge rounded-pill px-3 py-2" style="background-color: #FCE7EE; color: #4E2615;">
+                                <i class="bi bi-book me-1"></i>@item.Nivel · @item.Modalidad
+                            </span>
+
+                            @if (item.Estado == "Cancelado")
+                            {
+                                <span class="estado-desactivado">CANCELADO</span>
+                            }
+                            else if (sinCupo)
+                            {
+                                <span class="estado-agotado">CUPO LLENO</span>
+                            }
+                            else
+                            {
+                                <span class="estado-disponible">@item.Estado</span>
+                            }
+                        </div>
+
+                        <h4 class="kroche-name mb-2">@item.Nombre</h4>
+                        <p class="descripcion mb-3">@item.Descripcion</p>
+
+                        <hr style="border-color: rgba(78,38,21,0.1);" />
+
+                        <ul class="list-unstyled small d-grid gap-2 mb-0">
+                            <li><strong style="color:#4E2615;"><i class="bi bi-calendar-event me-2"></i>Inicio:</strong> @item.FechaInicio.ToString("dd/MM/yyyy")</li>
+                            <li><strong style="color:#4E2615;"><i class="bi bi-clock me-2"></i>Horario:</strong> @item.HoraInicio</li>
+                            <li>
+                                <strong style="color:#4E2615;"><i class="bi bi-people-fill me-2"></i>Cupos:</strong>
+                                @item.CuposDisponibles disponibles de @item.CupoMaximo
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-footer bg-transparent border-0 px-4 pb-4 pt-0">
+                        <div class="d-grid gap-2">
+                            @Html.ActionLink("Ver Detalle del Taller", "DetalleCurso", new { id = item.IdCurso }, new { @class = "btn btn-ver" })
+
+                            @if (item.Estado != "Cancelado" && item.Estado != "Finalizado")
+                            {
+                                if (sinCupo)
+                                {
+                                    @Html.ActionLink("Unirse a Lista de Espera", "SolicitarInscripcion", "Inscripciones", new { idCurso = item.IdCurso }, new { @class = "btn btn-kroche-outline btn-sm" })
+                                }
+                                else
+                                {
+                                    @Html.ActionLink("Solicitar Inscripción", "SolicitarInscripcion", "Inscripciones", new { idCurso = item.IdCurso }, new { @class = "btn btn-kroche btn-sm" })
+                                }
+                            }
+
+                            <div class="row g-2 mt-1">
+                                <div class="col-6 d-grid">
+                                    @Html.ActionLink("Editar", "EditarCurso", new { id = item.IdCurso }, new { @class = "btn btn-editar btn-sm" })
+                                </div>
+                                <div class="col-6 d-grid">
+                                    @Html.ActionLink("Cancelar", "CancelarCurso", new { id = item.IdCurso }, new { @class = "btn btn-eliminar btn-sm" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        function filtrarCursos() {
+            var texto = document.getElementById("buscadorCursos").value.toLowerCase().trim();
+            var nivel = document.getElementById("filtroNivel").value;
+            var modalidad = document.getElementById("filtroModalidad").value;
+
+            document.querySelectorAll(".tarjeta-curso").forEach(function (card) {
+                var okTexto = card.getAttribute("data-nombre").includes(texto);
+                var okNivel = (nivel === "TODOS" || card.getAttribute("data-nivel") === nivel);
+                var okMod = (modalidad === "TODOS" || card.getAttribute("data-modalidad") === modalidad);
+                card.style.display = (okTexto && okNivel && okMod) ? "" : "none";
+            });
+        }
+        document.getElementById("buscadorCursos").addEventListener("input", filtrarCursos);
+        document.getElementById("filtroNivel").addEventListener("change", filtrarCursos);
+        document.getElementById("filtroModalidad").addEventListener("change", filtrarCursos);
+    </script>
+}
+

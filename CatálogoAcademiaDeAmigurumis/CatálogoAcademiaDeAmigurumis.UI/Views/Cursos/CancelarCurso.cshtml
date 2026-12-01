@@ -1,0 +1,63 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Cancelar Curso";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <span class="kroche-eyebrow">Gestión de Contingencias</span>
+        <h1 class="kroche-title">Cancelar Curso o Taller</h1>
+        <p class="kroche-subtitle">Al cancelar el taller se notificará a los inscritos y se conservará el reporte de abonos para devoluciones.</p>
+    </div>
+
+    <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 850px; border: 2px solid #FAD4D8;">
+        <h3 class="kroche-name mb-2">@Model.Nombre</h3>
+        <p class="descripcion mb-4">Inicio programado: <strong>@Model.FechaInicio.ToString("dd/MM/yyyy")</strong> · Horario: <strong>@Model.HoraInicio</strong></p>
+
+        <!-- Reporte de participantes afectados (HU-07 Escenario 3) -->
+        <h5 class="fw-bold mb-3" style="color: #4E2615;">Reporte de Participantes Afectados y Abonos</h5>
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered align-middle">
+                <thead style="background-color: #FCE7EE; color: #4E2615;">
+                    <tr>
+                        <th>Código</th>
+                        <th>Estudiante</th>
+                        <th>Monto Abonado</th>
+                        <th>Estado Pago</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>KRO-20260001</strong></td>
+                        <td>María Fernanda Solís</td>
+                        <td>₡15,000</td>
+                        <td><span class="estado-disponible">Verificado</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>KRO-20260002</strong></td>
+                        <td>Elena Vargas Mora</td>
+                        <td>₡0</td>
+                        <td><span class="estado-agotado">Pendiente</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-4">
+                <label class="kroche-label">Motivo de Cancelación (obligatorio)</label>
+                <textarea name="MotivoCancelacion" class="form-control kroche-input" rows="2" required
+                          placeholder="Indique el motivo que se enviará por correo a los participantes..."></textarea>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                @Html.ActionLink("← Volver", "ObtenerLaListaDeCursos", null, new { @class = "btn btn-kroche-outline" })
+                <button type="submit" class="btn btn-eliminar px-4 py-2">Confirmar Cancelación del Curso</button>
+            </div>
+        }
+    </div>
+</div>

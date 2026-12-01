@@ -1,0 +1,56 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Usuario.UsuarioDto>
+
+@{
+    ViewBag.Title = "Gestión de Usuarios y Roles";
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        <span class="kroche-eyebrow">Seguridad y Control de Acceso</span>
+        <h1 class="kroche-title mb-1">Usuarios y Roles</h1>
+        <p class="kroche-subtitle mb-0">Asigna perfiles (Administradora, Docente, Estudiante) y administra el estado de cuentas.</p>
+    </div>
+
+    <div class="kroche-card p-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead style="background-color:#FCE7EE; color:#4E2615;">
+                    <tr>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Rol Asignado</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.Nombre @item.PrimerApellido @item.SegundoApellido</strong></td>
+                            <td>@item.Correo</td>
+                            <td>@item.Telefono</td>
+                            <td>
+                                <select class="form-select kroche-input form-select-sm" style="max-width:170px;">
+                                    <option @(item.Rol == "Administradora" ? "selected" : "")>Administradora</option>
+                                    <option @(item.Rol == "Docente" ? "selected" : "")>Docente</option>
+                                    <option @(item.Rol == "Estudiante" ? "selected" : "")>Estudiante</option>
+                                </select>
+                            </td>
+                            <td>
+                                @if (item.Estado == "Activo")
+                                {
+                                    <span class="estado-disponible">Activo</span>
+                                }
+                                else
+                                {
+                                    <span class="estado-desactivado">Inactivo</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

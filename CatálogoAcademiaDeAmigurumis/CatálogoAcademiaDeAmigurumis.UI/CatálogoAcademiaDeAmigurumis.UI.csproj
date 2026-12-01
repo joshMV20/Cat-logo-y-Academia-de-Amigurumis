@@ -146,7 +146,13 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AmigurumisController.cs" />
+    <Compile Include="Controllers\AsistenciasController.cs" />
+    <Compile Include="Controllers\CursosController.cs" />
+    <Compile Include="Controllers\EvaluacionesController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InscripcionesController.cs" />
+    <Compile Include="Controllers\MaterialesController.cs" />
+    <Compile Include="Controllers\UsuariosController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -210,6 +216,26 @@
     <Content Include="Views\Amigurumis\EditarAmigurumi.cshtml" />
     <Content Include="Views\Amigurumis\DetalleAmigurumi.cshtml" />
     <Content Include="Views\Amigurumis\EliminarAmigurumi.cshtml" />
+    <Content Include="Views\Cursos\ObtenerLaListaDeCursos.cshtml" />
+    <Content Include="Views\Cursos\DetalleCurso.cshtml" />
+    <Content Include="Views\Cursos\AgregarCurso.cshtml" />
+    <Content Include="Views\Cursos\EditarCurso.cshtml" />
+    <Content Include="Views\Cursos\CancelarCurso.cshtml" />
+    <Content Include="Views\Inscripciones\SolicitarInscripcion.cshtml" />
+    <Content Include="Views\Inscripciones\GestionarInscripciones.cshtml" />
+    <Content Include="Views\Inscripciones\CancelarSolicitud.cshtml" />
+    <Content Include="Views\Inscripciones\SolicitarRetiro.cshtml" />
+    <Content Include="Views\Asistencias\RegistrarAsistencia.cshtml" />
+    <Content Include="Views\Asistencias\HistorialAsistencia.cshtml" />
+    <Content Include="Views\Evaluaciones\ConfigurarPonderaciones.cshtml" />
+    <Content Include="Views\Evaluaciones\GestionarActividades.cshtml" />
+    <Content Include="Views\Evaluaciones\CalificarActividad.cshtml" />
+    <Content Include="Views\Evaluaciones\MiProgreso.cshtml" />
+    <Content Include="Views\Materiales\GestionarMateriales.cshtml" />
+    <Content Include="Views\Materiales\ConsultarMateriales.cshtml" />
+    <Content Include="Views\Usuarios\Login.cshtml" />
+    <Content Include="Views\Usuarios\GestionarUsuarios.cshtml" />
+    <Content Include="Views\Usuarios\ConsultarBitacora.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

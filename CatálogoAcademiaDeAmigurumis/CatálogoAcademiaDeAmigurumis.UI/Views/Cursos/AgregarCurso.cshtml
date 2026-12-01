@@ -1,0 +1,93 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Nuevo Curso o Taller";
+}
+
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <span class="kroche-eyebrow">Administración Académica</span>
+        <h1 class="kroche-title">Crear Curso o Taller</h1>
+        <p class="kroche-subtitle">Define el horario, nivel, cupo máximo y docente asignado (inicia en estado Borrador).</p>
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 850px;">
+            <div class="mb-3">
+                <label class="kroche-label">Nombre del Curso o Taller</label>
+                @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control kroche-input", placeholder = "Ej. Iniciación al Amigurumi desde Cero", required = "required" })
+            </div>
+
+            <div class="mb-3">
+                <label class="kroche-label">Descripción del Programa</label>
+                @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control kroche-input", rows = "3", placeholder = "Contenidos, materiales incluidos y objetivos..." })
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="kroche-label">Nivel</label>
+                    @Html.DropDownListFor(m => m.Nivel, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Principiante", Value = "Principiante" },
+                        new SelectListItem { Text = "Intermedio", Value = "Intermedio" },
+                        new SelectListItem { Text = "Avanzado", Value = "Avanzado" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Modalidad</label>
+                    @Html.DropDownListFor(m => m.Modalidad, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Presencial", Value = "Presencial" },
+                        new SelectListItem { Text = "Virtual", Value = "Virtual" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Estado Inicial</label>
+                    @Html.DropDownListFor(m => m.Estado, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Borrador", Value = "Borrador" },
+                        new SelectListItem { Text = "Programado (Publicar)", Value = "Programado" }
+                    }, new { @class = "form-select kroche-input" })
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="kroche-label">Fecha de Inicio</label>
+                    @Html.TextBoxFor(m => m.FechaInicio, "{0:yyyy-MM-dd}", new { @class = "form-control kroche-input", type = "date", required = "required" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Horario</label>
+                    @Html.TextBoxFor(m => m.HoraInicio, new { @class = "form-control kroche-input", placeholder = "Ej. Sábados 9:00 AM - 12:00 PM" })
+                </div>
+
+                <div class="col-md-4">
+                    <label class="kroche-label">Cupo Máximo</label>
+                    @Html.TextBoxFor(m => m.CupoMaximo, new { @class = "form-control kroche-input", type = "number", min = "1", placeholder = "Ej. 10" })
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="kroche-label">Docente Asignado</label>
+                @Html.DropDownListFor(m => m.IdDocente, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Jenny Mata Pérez (Directora / Docente)", Value = "1" },
+                    new SelectListItem { Text = "Docente Invitada - Taller Textil", Value = "2" }
+                }, new { @class = "form-select kroche-input" })
+            </div>
+
+            <hr class="my-4" />
+
+            <div class="d-flex justify-content-between align-items-center">
+                @Html.ActionLink("← Volver al Listado", "ObtenerLaListaDeCursos", null, new { @class = "btn btn-kroche-outline" })
+                <button type="submit" class="btn btn-kroche px-4 py-2">💾 Guardar Curso</button>
+            </div>
+        </div>
+    }
+</div>

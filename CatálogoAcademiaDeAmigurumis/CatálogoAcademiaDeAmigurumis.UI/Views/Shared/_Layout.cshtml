@@ -34,7 +34,7 @@
             </button>
 
             <div class="collapse navbar-collapse justify-content-end" id="navbarKroche">
-                <ul class="navbar-nav align-items-lg-center gap-lg-2 mt-3 mt-lg-0">
+                <ul class="navbar-nav align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
                     <li class="nav-item">
                         @Html.ActionLink("Inicio", "Index", "Home", new { area = "" }, new { @class = "nav-link kroche-nav-link" })
                     </li>
@@ -42,14 +42,44 @@
                         @Html.ActionLink("Catálogo", "ObtenerLaListaDeAmigurumis", "Amigurumis", new { area = "" }, new { @class = "nav-link kroche-nav-link" })
                     </li>
                     <li class="nav-item">
+                        @Html.ActionLink("Cursos", "ObtenerLaListaDeCursos", "Cursos", new { area = "" }, new { @class = "nav-link kroche-nav-link" })
+                    </li>
+                    <li class="nav-item">
                         @Html.ActionLink("Sobre Nosotros", "About", "Home", new { area = "" }, new { @class = "nav-link kroche-nav-link" })
                     </li>
                     <li class="nav-item">
                         @Html.ActionLink("Contacto", "Contact", "Home", new { area = "" }, new { @class = "nav-link kroche-nav-link" })
                     </li>
-                    <li class="nav-item ms-lg-3">
-                        <a href="@Url.Action("ObtenerLaListaDeAmigurumis", "Amigurumis")" class="btn btn-kroche btn-sm px-4 py-2">
-                            <i class="bi bi-stars me-1"></i> Ver Creaciones
+
+                    <!-- Desplegable  para Estudiante / Docente / Admin -->
+                    <li class="nav-item dropdown ms-lg-2">
+                        <a class="btn btn-kroche-outline btn-sm dropdown-toggle px-3 py-2" href="#" role="button"
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-grid me-1"></i> Panel Academia
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 p-2"
+                            style="background-color: #FFFDFB; min-width: 250px;">
+                            <li><h6 class="dropdown-header text-uppercase" style="color: #D86D8C; font-size: 0.72rem;">Portal Estudiante</h6></li>
+                            <li>@Html.ActionLink("Materiales de Clase", "ConsultarMateriales", "Materiales", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Mi Asistencia", "HistorialAsistencia", "Asistencias", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Mis Notas y Progreso", "MiProgreso", "Evaluaciones", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Cancelar Solicitud / Retiro", "CancelarSolicitud", "Inscripciones", null, new { @class = "dropdown-item rounded-3" })</li>
+
+                            <li><hr class="dropdown-divider" /></li>
+
+                            <li><h6 class="dropdown-header text-uppercase" style="color: #4E2615; font-size: 0.72rem;">Docente y Administración</h6></li>
+                            <li>@Html.ActionLink("Gestionar Inscripciones", "GestionarInscripciones", "Inscripciones", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Pasar Asistencia", "RegistrarAsistencia", "Asistencias", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Actividades y Notas", "GestionarActividades", "Evaluaciones", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Subir Materiales", "GestionarMateriales", "Materiales", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Usuarios y Roles", "GestionarUsuarios", "Usuarios", null, new { @class = "dropdown-item rounded-3" })</li>
+                            <li>@Html.ActionLink("Bitácora del Sistema", "ConsultarBitacora", "Usuarios", null, new { @class = "dropdown-item rounded-3" })</li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="@Url.Action("Login", "Usuarios")" class="btn btn-kroche btn-sm px-3 py-2">
+                            <i class="bi bi-person-circle me-1"></i> Ingresar
                         </a>
                     </li>
                 </ul>

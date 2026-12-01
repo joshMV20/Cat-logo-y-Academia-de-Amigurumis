@@ -1,0 +1,108 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Asistencia.AsistenciaDto>
+
+@{
+    ViewBag.Title = "Registro de Asistencia";
+    var nombresEstudiantes = new Dictionary<int, string>
+{
+        { 1, "María Fernanda Solís (1-0868-0484)" },
+        { 2, "Elena Vargas Mora (2-0745-0192)" },
+        { 3, "Camila Jiménez Rojas (1-1120-0833)" }
+    };
+}
+
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="kroche-eyebrow">Control Docente</span>
+            <h1 class="kroche-title mb-1">Registro de Asistencia</h1>
+            <p class="kroche-subtitle mb-0">Marca la asistencia de los estudiantes matriculados por fecha de sesión.</p>
+        </div>
+
+        <div class="d-flex gap-2">
+            @Html.ActionLink("Ver Vista Estudiante", "HistorialAsistencia", null, new { @class = "btn btn-kroche-outline" })
+            @Html.ActionLink("← Cursos", "ObtenerLaListaDeCursos", "Cursos", null, new { @class = "btn btn-kroche-outline" })
+        </div>
+    </div>
+
+    @if (TempData["MensajeAsistencia"] != null)
+    {
+        <div class="alert alert-success rounded-4 mb-4">@TempData["MensajeAsistencia"]</div>
+    }
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="kroche-card p-4 mb-4">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label class="kroche-label">Taller / Curso</label>
+                    <select name="IdCurso" class="form-select kroche-input">
+                        <option value="1" selected>Iniciación al Amigurumi desde Cero</option>
+                        <option value="2">Taller de Personajes y Articulaciones</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="kroche-label">Fecha de Lección</label>
+                    <input type="date" name="FechaLeccion" value="@ViewBag.FechaSeleccionada" class="form-control kroche-input" required />
+                </div>
+                <div class="col-md-2 d-grid">
+                    <span class="badge rounded-pill py-2 px-3" style="background-color:#FCE7EE; color:#4E2615;">
+                        @Model.Count() inscritos
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="kroche-card p-4">
+            <div class="table-responsive">
+                <table class="table align-middle mb-4">
+                    <thead style="background-color: #FCE7EE; color: #4E2615;">
+                        <tr>
+                            <th>Estudiante</th>
+                            <th>Estado Actual</th>
+                            <th>Marcar Asistencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var nombre = nombresEstudiantes.ContainsKey(item.IdEstudiante)
+                                ? nombresEstudiantes[item.IdEstudiante]
+                                : "Estudiante #" + item.IdEstudiante;
+
+                            <tr>
+                                <td><strong>@nombre</strong></td>
+                                <td>
+                                    @if (item.Estado == "Presente")
+                                    {
+                                        <span class="estado-disponible">Presente</span>
+                                    }
+                                    else if (item.Estado == "Justificado")
+                                    {
+                                        <span class="estado-agotado">Justificado</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="estado-desactivado">Ausente</span>
+                                    }
+                                </td>
+                                <td>
+                                    <select name="Estado_@item.IdEstudiante" class="form-select kroche-input" style="max-width: 220px;">
+                                        <option value="Presente" @(item.Estado == "Presente" ? "selected" : "")>Presente</option>
+                                        <option value="Ausente" @(item.Estado == "Ausente" ? "selected" : "")>Ausente</option>
+                                        <option value="Justificado" @(item.Estado == "Justificado" ? "selected" : "")>Justificado</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end">
+                <button type="submit" class="btn btn-kroche px-4 py-2">💾 Guardar Planilla de Asistencia</button>
+            </div>
+        </div>
+    }
+</div>

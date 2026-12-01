@@ -1,0 +1,100 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.ActividadEvaluativa.ActividadEvaluativaDto>
+
+@{
+    ViewBag.Title = "Evaluaciones y Actividades";
+}
+
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="kroche-eyebrow">Evaluación Académica</span>
+            <h1 class="kroche-title mb-1">Actividades Evaluativas</h1>
+            <p class="kroche-subtitle mb-0">Gestiona prácticas, proyectos finales y calificaciones del taller.</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            @Html.ActionLink("⚖️ Ponderaciones", "ConfigurarPonderaciones", null, new { @class = "btn btn-kroche-outline" })
+            @Html.ActionLink("📊 Vista Estudiante (Mis Notas)", "MiProgreso", null, new { @class = "btn btn-kroche" })
+        </div>
+    </div>
+
+    @if (TempData["MensajeEvaluacion"] != null)
+    {
+        <div class="alert alert-success rounded-4 mb-4">@TempData["MensajeEvaluacion"]</div>
+    }
+    @if (TempData["MensajePonderacion"] != null)
+    {
+        <div class="alert alert-success rounded-4 mb-4">@TempData["MensajePonderacion"]</div>
+    }
+
+    <div class="row g-4">
+        <!-- Formulario Nueva Actividad -->
+        <div class="col-lg-5">
+            <div class="kroche-card p-4">
+                <h4 class="kroche-name mb-3">Nueva Actividad Evaluativa</h4>
+
+                @using (Html.BeginForm("CrearActividad", "Evaluaciones", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Nombre de la Actividad</label>
+                        <input type="text" name="Nombre" class="form-control kroche-input" required placeholder="Ej. Práctica 2: Cambio de Color" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Rubro / Tipo</label>
+                        <select name="TipoActividad" class="form-select kroche-input">
+                            <option value="Práctica (30%)">Práctica (30%)</option>
+                            <option value="Proyecto Final (40%)">Proyecto Final (40%)</option>
+                            <option value="Participación (30%)">Participación (30%)</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="kroche-label">Fecha Entrega</label>
+                            <input type="date" name="FechaEntrega" class="form-control kroche-input" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="kroche-label">Puntaje Máximo</label>
+                            <input type="number" name="PuntajeMaximo" value="100" min="1" class="form-control kroche-input" required />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="kroche-label">Descripción</label>
+                        <textarea name="Descripcion" class="form-control kroche-input" rows="2" placeholder="Criterios a evaluar..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-kroche w-100">➕ Agregar Actividad</button>
+                }
+            </div>
+        </div>
+
+        <!-- Lista de Actividades -->
+        <div class="col-lg-7">
+            <div class="d-grid gap-3">
+                @foreach (var item in Model)
+                {
+                    <div class="kroche-card p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <span class="badge rounded-pill px-3 py-2" style="background-color:#FCE7EE; color:#4E2615;">
+                                @item.TipoActividad
+                            </span>
+                            <small class="text-muted">Entrega: <strong>@item.FechaEntrega.ToString("dd/MM/yyyy")</strong></small>
+                        </div>
+
+                        <h4 class="kroche-name mb-1">@item.Nombre</h4>
+                        <p class="descripcion mb-3">@item.Descripcion</p>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small fw-bold" style="color:#4E2615;">Valor: @item.PuntajeMaximo pts</span>
+                            @Html.ActionLink("Calificar Estudiantes →", "CalificarActividad", new { id = item.IdActividad }, new { @class = "btn btn-editar btn-sm px-3" })
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

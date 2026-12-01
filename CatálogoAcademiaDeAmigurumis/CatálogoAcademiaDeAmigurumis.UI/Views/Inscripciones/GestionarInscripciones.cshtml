@@ -1,0 +1,75 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Inscripcion.InscripcionACursoDto>
+
+@{
+    ViewBag.Title = "Gestión de Inscripciones";
+}
+
+<div class="container my-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <span class="kroche-eyebrow">Panel Administrativo</span>
+            <h1 class="kroche-title mb-1">Inscripciones y Lista de Espera</h1>
+            <p class="kroche-subtitle mb-0">Verifica comprobantes de pago en CRC, aprueba cupos y descarga la nómina oficial.</p>
+        </div>
+
+        <button type="button" class="btn btn-editar" onclick="alert('Exportando lista oficial de matriculados aprobados (.CSV)...')">
+            <i class="bi bi-file-earmark-excel me-2"></i>Exportar Lista Oficial
+        </button>
+    </div>
+
+    <div class="kroche-card p-4">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead style="background-color: #FCE7EE; color: #4E2615;">
+                    <tr>
+                        <th>ID</th>
+                        <th>Código</th>
+                        <th>Curso #</th>
+                        <th>Fecha Solicitud</th>
+                        <th>Estado</th>
+                        <th class="text-end">Acciones de Pago / Cupo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>#@item.IdInscripcion</td>
+                            <td><strong>KRO-20260@(item.IdInscripcion)</strong></td>
+                            <td>Taller #@item.IdCurso</td>
+                            <td>@item.FechaSolicitud.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (item.Estado == "Aprobada")
+                                {
+                                    <span class="estado-disponible">@item.Estado</span>
+                                }
+                                else
+                                {
+                                    <span class="estado-agotado">@item.Estado</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                @if (item.Estado != "Aprobada")
+                                {
+                                    <button type="button" class="btn btn-editar btn-sm"
+                                            onclick="alert('Pago verificado en CRC. Inscripción aprobada y cupo descontado.')">
+                                        ✓ Verificar Pago y Aprobar
+                                    </button>
+                                    <button type="button" class="btn btn-eliminar btn-sm"
+                                            onclick="alert('Solicitud rechazada.')">
+                                        ✕ Rechazar
+                                    </button>
+                                }
+                                else
+                                {
+                                    <span class="small text-muted">Cupo confirmado</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

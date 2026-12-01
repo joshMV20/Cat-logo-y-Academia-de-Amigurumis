@@ -1,0 +1,39 @@
+﻿@{
+    ViewBag.Title = "Iniciar Sesión";
+}
+
+<div class="container my-5">
+    <div class="kroche-card p-4 p-md-5 mx-auto" style="max-width: 500px;">
+        <div class="text-center mb-4">
+            <img src="@Url.Content("~/Imagenes/OsoKroche.png")" alt="Logo Kroche" style="width:80px; height:80px; object-fit:contain;" class="mb-2" />
+            <span class="kroche-eyebrow d-block">Portal Kroche by Jenny</span>
+            <h1 class="kroche-title" style="font-size:2rem;">Iniciar Sesión</h1>
+        </div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="kroche-label">Correo Electrónico</label>
+                <input type="email" name="Correo" class="form-control kroche-input" required placeholder="usuario@correo.com" />
+            </div>
+
+            <div class="mb-3">
+                <label class="kroche-label">Contraseña</label>
+                <input type="password" name="Contrasena" class="form-control kroche-input" required placeholder="••••••••" />
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4 small">
+                <a href="#" onclick="alert('Se ha enviado un enlace temporal de recuperación a su correo.'); return false;" style="color:#D86D8C;">
+                    ¿Olvidaste tu contraseña?
+                </a>
+                <a href="#" onclick="alert('Formulario de auto-registro de estudiante.'); return false;" style="color:#4E2615; font-weight:700;">
+                    Crear cuenta nueva
+                </a>
+            </div>
+
+            <button type="submit" class="btn btn-kroche w-100 py-2">Ingresar al Sistema</button>
+        }
+    </div>
+</div>
