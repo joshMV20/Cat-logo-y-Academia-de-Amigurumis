@@ -48,6 +48,7 @@
     <Compile Include="Modelos\Bitacora\BitacoraDto.cs" />
     <Compile Include="Modelos\Calificacion\CalificacionDto.cs" />
     <Compile Include="Modelos\Curso\CursoDto.cs" />
+    <Compile Include="Modelos\Curso\ModificacionCursoDto.cs" />
     <Compile Include="Modelos\ImagenAmigurumi\ImagenAmigurumiDto.cs" />
     <Compile Include="Modelos\Inscripcion\InscripcionACursoDto.cs" />
     <Compile Include="Modelos\MaterialEducativo\MaterialEducativoDto.cs" />

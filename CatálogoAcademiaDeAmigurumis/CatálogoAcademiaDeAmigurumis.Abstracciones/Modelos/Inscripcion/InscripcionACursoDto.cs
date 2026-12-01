@@ -9,13 +9,15 @@ namespace CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Inscripcion
 {
     public class InscripcionACursoDto
     {
-        public int IdInscripcion { get; set; }
-
-        [Display(Name = "Id Curso", Prompt = "Ingrese el id del curso", Description = "Id Curso")]
         public int IdCurso { get; set; }
 
-        [Display(Name = "Id Estudiante", Prompt = "Ingrese el id del estudiante", Description = "Id Estudiante")]
         public int IdEstudiante { get; set; }
+
+        public string NombreCompleto { get; set; }
+
+        public string CorreoElectronico { get; set; }
+
+        public string Telefono { get; set; }
 
         public DateTime FechaSolicitud { get; set; }
 

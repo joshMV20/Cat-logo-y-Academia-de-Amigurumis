@@ -1,0 +1,244 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso.CursoDto
+
+@{
+    ViewBag.Title = "Detalle de " + Model.Nombre;
+}
+
+<div class="container my-5">
+
+    <div class="mb-4">
+
+        @Html.ActionLink(
+            "← Volver a Cursos",
+            "ObtenerLaListaDeCursos",
+            null,
+            new { @class = "btn btn-kroche-outline" })
+
+    </div>
+
+    <div class="kroche-card p-4 p-md-5 mx-auto"
+         style="max-width: 960px;">
+
+        <div class="row g-4 align-items-center">
+
+            <!-- Imagen -->
+
+            <div class="col-md-5 text-center">
+
+                <div class="p-4 rounded-4"
+                     style="background: linear-gradient(180deg,#FDF2F5 0%,#FAF4EE 100%);
+                            border: 2px solid #F5C2D1;">
+
+                    <img src="@Url.Content("~/Imagenes/OsoKroche.png")"
+                         class="img-fluid"
+                         style="max-height:290px; object-fit:contain;"
+                         alt="@Model.Nombre" />
+
+                </div>
+
+            </div>
+
+            <!-- Información -->
+
+            <div class="col-md-7">
+
+                <div class="d-flex justify-content-between align-items-center mb-2">
+
+                    <span class="kroche-eyebrow mb-0">
+                        Curso #@Model.IdCurso
+                    </span>
+
+                    @if (Model.Estado == "Activo")
+                    {
+                        <span class="estado-disponible">
+                            Activo
+                        </span>
+                    }
+                    else if (Model.Estado == "Programado")
+                    {
+                        <span class="estado-agotado">
+                            Programado
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="estado-desactivado">
+                            @Model.Estado
+                        </span>
+                    }
+
+                </div>
+
+                <h1 class="kroche-title mb-3"
+                    style="font-size: 2.2rem;">
+
+                    @Model.Nombre
+
+                </h1>
+
+                <p class="lead mb-4"
+                   style="color:#5E4E47; font-size:1.05rem;">
+
+                    @Model.Descripcion
+
+                </p>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FAF4EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Nivel
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+                                @Model.Nivel
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FAF4EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Modalidad
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+                                @Model.Modalidad
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FAF4EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Fecha Inicio
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+                                @Model.FechaInicio.ToShortDateString()
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FAF4EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Horario
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+                                @Model.HoraInicio
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FCE7EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Cupos Disponibles
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+
+                                @Model.CuposDisponibles / @Model.CupoMaximo
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <div class="p-3 rounded-4"
+                             style="background-color:#FCE7EE;">
+
+                            <small class="text-muted d-block">
+
+                                 Docente
+
+                            </small>
+
+                            <strong style="color:#4E2615;">
+
+                                Docente #@Model.IdDocente
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info rounded-4">
+
+                    Este curso requiere aprobación previa
+                    para completar la inscripción.
+
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <a href="@Url.Action("RegistrarInscripcion",
+                                         "Inscripcion",
+                                         new { idCurso = Model.IdCurso })"
+                       class="btn btn-kroche flex-grow-1">
+
+                        📝 Solicitar Inscripción
+
+                    </a>
+
+                    @Html.ActionLink(
+                        "Editar",
+                        "EditarCurso",
+                        new { id = Model.IdCurso },
+                        new { @class = "btn btn-editar px-4" })
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

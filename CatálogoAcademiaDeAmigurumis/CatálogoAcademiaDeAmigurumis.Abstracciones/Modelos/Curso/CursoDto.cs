@@ -26,7 +26,7 @@ namespace CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Curso
         [Display(Name = "Fecha de Inicio", Prompt = "Ingrese la fecha de inicio", Description = "Fecha de Inicio")]
         public DateTime FechaInicio { get; set; }
 
-        public String HoraInicio { get; set; }
+        public TimeSpan HoraInicio { get; set; }
 
 
         [Display(Name = "Cupo Máximo", Prompt = "Ingrese el cupo máximo", Description = "Cupo Máximo")]

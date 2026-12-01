@@ -1,0 +1,173 @@
+﻿@model CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Inscripcion.InscripcionACursoDto
+
+@{
+    ViewBag.Title = "Solicitud de Inscripción";
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+
+        <span class="kroche-eyebrow">
+            Academia de Amigurumis
+        </span>
+
+        <h1 class="kroche-title">
+            📝 Solicitud de Inscripción
+        </h1>
+
+        <p class="kroche-subtitle">
+            Complete sus datos para solicitar un espacio en el curso.
+        </p>
+
+    </div>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        @Html.HiddenFor(m => m.IdCurso)
+        @Html.HiddenFor(m => m.IdEstudiante)
+        @Html.HiddenFor(m => m.FechaSolicitud)
+        @Html.HiddenFor(m => m.Estado)
+
+        <div class="kroche-card p-4 p-md-5 mx-auto"
+             style="max-width:900px;">
+
+            @Html.ValidationSummary(
+               true,
+               "",
+               new { @class = "text-danger mb-3" })
+
+            
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <div class="mb-3">
+
+                        <label class="kroche-label">
+                            Nombre Completo
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.NombreCompleto,
+                            new
+                            {
+                                @class = "form-control kroche-input",
+                                placeholder = "Nombre y apellidos"
+                            })
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <div class="mb-3">
+
+                        <label class="kroche-label">
+                            Correo Electrónico
+                        </label>
+
+                        @Html.TextBoxFor(
+                            m => m.CorreoElectronico,
+                            new
+                            {
+                                @class = "form-control kroche-input",
+                                type = "email",
+                                placeholder = "correo@ejemplo.com"
+                            })
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="kroche-label">
+                    Teléfono
+                </label>
+
+                @Html.TextBoxFor(
+                    m => m.Telefono,
+                    new
+                    {
+                        @class = "form-control kroche-input",
+                        placeholder = "8888-8888"
+                    })
+
+            </div>
+
+            <div class="rounded-4 p-4 mb-4"
+                 style="background:#FAF4EE;">
+
+                <h5 style="color:#4E2615">
+
+                    📚 Información de la Solicitud
+
+                </h5>
+
+                <hr />
+
+                <p class="mb-2">
+
+                    <strong>Curso:</strong>
+
+                    #@Model.IdCurso
+
+                </p>
+
+                <p class="mb-2">
+
+                    <strong>Fecha de Solicitud:</strong>
+
+                    @DateTime.Now.ToString("dd/MM/yyyy")
+
+                </p>
+
+                <p class="mb-0">
+
+                    <strong>Estado:</strong>
+
+                    <span class="estado-agotado">
+                        Pendiente de aprobación
+                    </span>
+
+                </p>
+
+            </div>
+
+            <div class="d-flex justify-content-between">
+
+               
+
+                    @Html.ActionLink(
+                        "← Volver a Cursos",
+                        "MisSolicitudes",
+                        null,
+                        new { @class = "btn btn-kroche-outline" })
+
+               
+
+                <button type="submit"
+                        class="btn btn-kroche px-4">
+
+                    ✉ Enviar Solicitud
+
+                </button>
+
+            </div>
+
+        </div>
+
+    }
+
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

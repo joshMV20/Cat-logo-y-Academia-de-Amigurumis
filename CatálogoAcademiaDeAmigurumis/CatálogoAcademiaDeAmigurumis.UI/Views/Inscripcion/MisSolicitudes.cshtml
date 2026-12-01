@@ -1,0 +1,131 @@
+﻿@model IEnumerable<CatálogoAcademiaDeAmigurumis.Abstracciones.Modelos.Inscripcion.InscripcionACursoDto>
+
+@{
+    ViewBag.Title = "Mis Solicitudes";
+}
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+
+        <span class="kroche-eyebrow">
+            Área del Estudiante
+        </span>
+
+        <h1 class="kroche-title">
+            📋 Mis Solicitudes
+        </h1>
+
+        <p class="kroche-subtitle">
+            Consulte el estado de sus solicitudes de inscripción.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-lg-6 mb-4">
+
+                <div class="kroche-card h-100 p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <span class="kroche-eyebrow">
+                            Solicitud #@item.IdCurso
+                        </span>
+
+                        @if (item.Estado == "Pendiente")
+                        {
+                            <span class="estado-agotado">
+                                 Pendiente
+                            </span>
+                        }
+                        else if (item.Estado == "Aprobada")
+                        {
+                            <span class="estado-disponible">
+                                 Aprobada
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="estado-desactivado">
+                                 Cancelada
+                            </span>
+                        }
+
+                    </div>
+
+                    <h4 class="mb-3"
+                        style="color:#4E2615">
+
+                        @item.NombreCompleto
+
+                    </h4>
+
+                    <div class="mb-2">
+
+                        <strong> Correo:</strong>
+
+                        @item.CorreoElectronico
+
+                    </div>
+
+                    <div class="mb-2">
+
+                        <strong> Teléfono:</strong>
+
+                        @item.Telefono
+
+                    </div>
+
+                    <div class="mb-2">
+
+                        <strong> Fecha Solicitud:</strong>
+
+                        @item.FechaSolicitud.ToString("dd/MM/yyyy")
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <strong> Curso:</strong>
+
+                        #@item.IdCurso
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        @Html.ActionLink(
+                            "👁 Ver Detalle",
+                            "DetalleSolicitud",
+                            new { id = item.IdCurso },
+                            new
+                            {
+                                @class = "btn btn-kroche-outline flex-fill"
+                            })
+
+                        @if (item.Estado == "Pendiente")
+                        {
+                            @Html.ActionLink(
+                                "❌ Cancelar",
+                                "CancelarSolicitud",
+                                new { id = item.IdCurso },
+                                new
+                                {
+                                    @class = "btn btn-danger flex-fill"
+                                })
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
