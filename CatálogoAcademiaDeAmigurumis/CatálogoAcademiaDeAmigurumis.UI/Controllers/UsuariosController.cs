@@ -8,7 +8,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
 {
     public class UsuariosController : Controller
     {
-        // GET: Usuarios/Login (HU-20 y HU-21)
+        // GET: Usuarios/Login 
         public ActionResult Login()
         {
             return View();
@@ -22,7 +22,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // GET: Usuarios/GestionarUsuarios (HU-22 - Administradora)
+        // GET: Usuarios/GestionarUsuarios 
         public ActionResult GestionarUsuarios()
         {
             var usuarios = new List<UsuarioDto>()
@@ -35,7 +35,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             return View(usuarios);
         }
 
-        // GET: Usuarios/ConsultarBitacora (HU-23 - Auditoría)
+        // GET: Usuarios/ConsultarBitacora 
         public ActionResult ConsultarBitacora()
         {
             var eventos = new List<BitacoraDto>()

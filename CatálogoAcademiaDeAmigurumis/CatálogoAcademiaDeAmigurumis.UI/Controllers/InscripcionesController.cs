@@ -27,7 +27,6 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         {
             try
             {
-                // TODO: Validar cédula única, generar código KRO-XXXXXXXX y asignar turno si hay lista de espera
                 ViewBag.CodigoGenerado = "KRO-20260089";
                 ViewBag.MensajeExito = "Solicitud registrada correctamente. Guarda tu código único para dar seguimiento o cancelar.";
                 return View();

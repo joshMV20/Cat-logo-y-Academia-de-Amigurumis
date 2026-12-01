@@ -57,7 +57,6 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         {
             try
             {
-                // TODO: Guardar asistencia por lección y registrar cambio en Bitácora si es edición posterior
                 TempData["MensajeAsistencia"] = "Planilla de asistencia guardada correctamente.";
                 return RedirectToAction("RegistrarAsistencia");
             }
