@@ -145,7 +145,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
             }
         }
 
-        // GET: Cursos/CancelarCurso/5 (HU-07)
+        // GET: Cursos/CancelarCurso/5 
         public ActionResult CancelarCurso(int id)
         {
             var ejemplo = new CursoDto
