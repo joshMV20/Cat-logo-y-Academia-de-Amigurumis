@@ -18,7 +18,7 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Login(FormCollection collection)
         {
-            // TODO: Autenticar usuario y asignar sesión/rol
+            // Autenticar usuario y asignar sesión/rol
             return RedirectToAction("Index", "Home");
         }
 

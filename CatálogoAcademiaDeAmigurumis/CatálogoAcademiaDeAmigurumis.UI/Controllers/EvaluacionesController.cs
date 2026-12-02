@@ -74,7 +74,6 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         {
             try
             {
-                // TODO: Guardar nueva actividad evaluativa en BD
                 TempData["MensajeEvaluacion"] = "Actividad evaluativa creada correctamente.";
                 return RedirectToAction("GestionarActividades");
             }

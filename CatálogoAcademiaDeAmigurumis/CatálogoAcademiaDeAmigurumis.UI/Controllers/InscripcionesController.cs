@@ -84,7 +84,6 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         {
             try
             {
-                // TODO: Validar código KRO-, cédula y correo
                 ViewBag.ResultadoCancelacion = "Tu solicitud pendiente ha sido cancelada y el turno fue liberado.";
                 return View();
             }

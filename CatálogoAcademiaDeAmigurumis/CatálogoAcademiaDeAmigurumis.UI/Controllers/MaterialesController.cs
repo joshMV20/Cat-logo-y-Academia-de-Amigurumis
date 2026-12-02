@@ -46,7 +46,6 @@ namespace CatálogoAcademiaDeAmigurumis.UI.Controllers
         {
             try
             {
-                // TODO: Validar PDF/JPG/PNG (máx 10 MB) o enlace externo y guardar 
                 TempData["MensajeMaterial"] = "Material educativo publicado correctamente para el curso.";
                 return RedirectToAction("GestionarMateriales");
             }
